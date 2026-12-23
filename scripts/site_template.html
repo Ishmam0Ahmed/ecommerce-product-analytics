@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Store Line · e-commerce product analytics & A/B testing</title>
+<meta name="description" content="110 million clickstream events from a multi-category online store, analysed in SQL: funnel, cohorts, RFM, Pareto, timing, cart abandonment, plus a full A/B-test readout with peeking and CUPED simulations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231d5fc4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f4ef; --paper-2:#ecebe4; --ink:#16171b; --ink-2:#4a4c55; --ink-3:#83858e; --rule:#d9d7cf;
+  --l1:#1d5fc4; --l2:#c95f00; --l3:#9b2fae; --l4:#178a4a;
+  --board:#15171c; --board-2:#22252c; --amber:#ffb21a; --signal-red:#d32f2f; --signal-amber:#f0a500; --signal-green:#2e9d4f;
+  --sans:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;font-variation-settings:"wdth" 100}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grid-bg{background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+/* ---------- top bar: line badges ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,244,239,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;color:var(--ink);font-variation-settings:"wdth" 112;white-space:nowrap}
+.roundel{width:26px;height:26px;border-radius:50%;border:6px solid var(--l1);background:#fff;flex:none}
+.top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.top nav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);font-size:13.5px;font-weight:600;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.top nav a:hover{background:var(--paper-2);color:var(--ink)}
+.top nav a i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.top .gh{font-family:var(--mono);font-size:12.5px;color:var(--ink);border:2px solid var(--ink);padding:3px 10px;border-radius:3px;text-decoration:none;font-weight:600}
+/* ---------- hero ---------- */
+.hero{padding:54px 0 30px;position:relative;overflow:hidden}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.92;margin:.15em 0 .2em;font-weight:900;font-variation-settings:"wdth" 118;letter-spacing:-.02em}
+.hero h1 span{color:var(--l1)}
+.hero .lede{max-width:720px;font-size:20px;color:var(--ink-2)}
+.hero .lede b{color:var(--ink)}
+#heroMap{width:100%;height:auto;display:block;margin:30px 0 10px}
+/* ---------- departure board ---------- */
+.board{background:var(--board);border-radius:8px;padding:18px 20px 16px;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.18),inset 0 0 0 2px #2c3038}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;color:#9aa0ac;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.board-head b{color:var(--amber);font-weight:600}
+.board-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
+.brow{display:flex;flex-direction:column;gap:4px}
+.brow .lbl{font-family:var(--mono);font-size:11.5px;color:#9aa0ac;letter-spacing:.1em;text-transform:uppercase}
+.flaps{display:flex;gap:2px;flex-wrap:wrap}
+.flap{position:relative;width:21px;height:32px;background:var(--board-2);border-radius:3px;color:var(--amber);font-family:var(--mono);font-weight:600;font-size:20px;display:grid;place-items:center;overflow:hidden}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.flap.flip{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+/* ---------- line sections ---------- */
+section.line{padding:68px 0;border-top:3px solid var(--ink);position:relative}
+.line-head{display:flex;gap:16px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.badge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none;font-variation-settings:"wdth" 100}
+.badge.sq{border-radius:8px}
+.line-head h2{margin:0;font-size:clamp(30px,4.2vw,46px);font-weight:900;font-variation-settings:"wdth" 108;letter-spacing:-.015em;line-height:1}
+.line-head .sub{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;width:100%;padding-left:62px;margin-top:-4px}
+.intro{max-width:780px;color:var(--ink-2);font-size:18px;margin:12px 0 26px}
+.intro b{color:var(--ink)}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pill{border:2px solid var(--ink);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.pill small{font-weight:400;opacity:.7}
+.note{font-size:14px;color:var(--ink-3);margin-top:10px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.stat-row{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 4px}
+.stat .n{font-size:40px;font-weight:900;font-variation-settings:"wdth" 112;line-height:1}
+.stat .l{font-size:13.5px;color:var(--ink-2);max-width:200px}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--board);color:#fff;font-size:13px;padding:8px 10px;border-radius:6px;max-width:280px;opacity:0;transition:opacity .1s;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tip b{color:var(--amber);font-weight:600}
+svg text{font-family:var(--sans)}
+/* funnel line */
+#funnelSvg{width:100%;height:auto;display:block}
+.seglist{display:grid;gap:6px;margin-top:4px}
+.segrow{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding:3px 6px;border-radius:5px;border:0;background:none;text-align:left;color:var(--ink)}
+.segrow:hover,.segrow[aria-pressed=true]{background:var(--paper-2)}
+.segrow .bar{position:relative;height:12px}
+.segrow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--l1);border-radius:0 4px 4px 0}
+.segrow .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.segrow .v{font-family:var(--mono);font-size:13px;text-align:right}
+/* timetable heatmap */
+.tt{display:grid;grid-template-columns:44px repeat(24,1fr);gap:2px;font-family:var(--mono);font-size:11px}
+.tt .h{color:var(--ink-3);text-align:center}
+.tt .d{color:var(--ink-2);font-weight:600;display:flex;align-items:center}
+.tt .c{aspect-ratio:1/1;border-radius:3px;cursor:default;transition:background .3s}
+.tt .c:hover{outline:2px solid var(--ink);outline-offset:-1px}
+.ramp{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.ramp i{display:inline-block;width:140px;height:10px;border-radius:3px}
+/* daily */
+#dailySvg,#lorenzSvg,#forestSvg,#peekSvg,#walkSvg,#cupedSvg,#rfmSvg{width:100%;height:auto;display:block}
+/* cohort */
+.coh{border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:12px;width:100%}
+.coh th{font-weight:600;color:var(--ink-3);padding:3px 4px;text-align:center}
+.coh th.l{text-align:left}
+.coh td{text-align:center;padding:7px 2px;border-radius:3px}
+.coh td.l{text-align:left;background:none;color:var(--ink-2);white-space:nowrap}
+.scroll{overflow-x:auto}
+/* service board (recommendations) */
+.svc{background:var(--board);border-radius:10px;color:#fff;overflow:hidden}
+.svc-row{display:grid;grid-template-columns:56px 1fr 150px 30px;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #2c3038;cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:#fff;text-align:left}
+.svc-row:hover{background:#1c1f25}
+.svc-row .id{font-family:var(--mono);color:var(--amber);font-weight:600;font-size:18px}
+.svc-row .t{font-weight:600;font-size:16.5px}
+.svc-row .imp{font-family:var(--mono);color:var(--amber);text-align:right;font-size:15px}
+.svc-row .imp small{display:block;color:#9aa0ac;font-size:11px}
+.svc-row .chev{color:#9aa0ac;transition:transform .2s}
+.svc-row[aria-expanded=true] .chev{transform:rotate(90deg)}
+.svc-detail{display:none;padding:0 18px 16px 88px;color:#c9ccd3;font-size:15px;border-bottom:1px solid #2c3038}
+.svc-detail.on{display:block}
+.svc-detail b{color:#fff;font-weight:600}
+/* signal box */
+.sigbox{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.signal{background:var(--board);border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
+.lamps{background:#0b0c0f;border-radius:40px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.lamp{width:52px;height:52px;border-radius:50%;background:#2a2d33;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.lamp.red.on{background:radial-gradient(circle at 40% 35%,#ff8a80,var(--signal-red) 60%);box-shadow:0 0 22px rgba(211,47,47,.8)}
+.lamp.amber.on{background:radial-gradient(circle at 40% 35%,#ffe08a,var(--signal-amber) 60%);box-shadow:0 0 22px rgba(240,165,0,.8)}
+.lamp.green.on{background:radial-gradient(circle at 40% 35%,#a5e8b4,var(--signal-green) 60%);box-shadow:0 0 22px rgba(46,157,79,.8)}
+.signal .verdict{font-weight:900;font-size:22px;text-align:center;font-variation-settings:"wdth" 110;line-height:1.1}
+.signal .vsub{font-family:var(--mono);font-size:11.5px;color:#9aa0ac;text-align:center}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.check{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;background:#fff}
+.check .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.check .v{font-weight:800;font-size:20px;margin-top:2px}
+.check .d{font-size:13px;color:var(--ink-2)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* tools */
+.tool{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.ctrl{display:grid;gap:14px}
+.ctrl label{font-size:13.5px;font-weight:600;display:grid;gap:5px}
+.ctrl label span{font-family:var(--mono);font-weight:400;color:var(--ink-2)}
+.ctrl input[type=range]{width:100%;accent-color:var(--l1)}
+.ctrl input[type=number]{border:2px solid var(--ink);border-radius:6px;padding:6px 8px;width:100%}
+.big{font-size:44px;font-weight:900;line-height:1;font-variation-settings:"wdth" 112}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:14px}
+.btn.ghost{background:#fff;color:var(--ink)}
+/* fine print */
+.fine{columns:2;column-gap:40px;font-size:15.5px;color:var(--ink-2)}
+.fine p{break-inside:avoid;margin:0 0 14px}
+.fine b{color:var(--ink)}
+code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);padding:1px 5px;border-radius:3px}
+footer{background:var(--ink);color:#c9ccd3;padding:30px 0 40px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:900px){
+  .two,.sigbox,.tool{grid-template-columns:1fr}
+  .board-rows{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:1fr}
+  .fine{columns:1}
+  .svc-row{grid-template-columns:44px 1fr 90px 20px;gap:10px}
+  .svc-detail{padding-left:18px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .board-rows{grid-template-columns:1fr}
+  .flap{width:17px;height:27px;font-size:16px}
+  .line-head .sub{padding-left:0}
+  .segrow{grid-template-columns:92px 1fr 56px}
+  .svc-row{grid-template-columns:1fr 80px}
+  .svc-row .id,.svc-row .chev{display:none}
+  .tt{font-size:8px;grid-template-columns:28px repeat(24,1fr);gap:1px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="roundel"></span>The Store Line</a>
+  <nav aria-label="Lines">
+    <a href="#funnel"><i style="background:var(--l1)"></i>Funnel</a>
+    <a href="#rush"><i style="background:var(--l2)"></i>Rush hour</a>
+    <a href="#return"><i style="background:var(--l3)"></i>Who returns</a>
+    <a href="#zones"><i style="background:var(--l4)"></i>Customers</a>
+    <a href="#service"><i style="background:var(--ink)"></i>Service changes</a>
+    <a href="#signal"><i style="background:var(--signal-red)"></i>A/B signal box</a>
+    <a href="#peeking"><i style="background:var(--signal-amber)"></i>Peeking</a>
+  </nav>
+  <a class="gh" href="https://github.com/Ishmam0Ahmed/ecommerce-product-analytics">code ↗</a>
+</div></header>
+
+<section class="hero grid-bg" id="top"><div class="wrap">
+  <div class="kicker">Product analytics in SQL · A/B testing · 110 M events</div>
+  <h1>Every shopper<br>takes the <span>same line.</span></h1>
+  <p class="lede">Two months of clicks from a multi-category online store: <b>110 million events, 5.3 million shoppers</b>. Most get off at the first station. This page follows them from view to cart to checkout, asks who comes back and who pays the bills, then reads out an A/B test the way a product team should hear it.</p>
+  <svg id="heroMap" viewBox="0 0 1100 250" role="img" aria-label="Animated funnel drawn as a metro line"></svg>
+  <div class="board" aria-label="Key numbers">
+    <div class="board-head"><span>Departures · Oct 1 – Nov 30 2019</span><b id="clock">--:--</b></div>
+    <div class="board-rows" id="boardRows"></div>
+  </div>
+</div></section>
+
+<section class="line" id="funnel"><div class="wrap">
+  <div class="line-head"><span class="badge" style="background:var(--l1)">1</span><h2>The funnel line</h2><div class="sub">sessions · views → cart → purchase</div></div>
+  <p class="intro">A session is a burst of activity with no gap longer than 30 minutes, built in SQL from the raw event stream. Of 18.7 million sessions with a product view, <b>about 1 in 9 added to cart</b>, and <b>43% of those</b> went on to buy. Pick a station's branch line on the right to compare categories, price bands, brands or first visits.</p>
+  <div class="two">
+    <div class="panel">
+      <svg id="funnelSvg" viewBox="0 0 640 300" role="img" aria-label="Funnel as a metro line"></svg>
+      <div class="note" id="funnelNote"></div>
+    </div>
+    <div class="panel">
+      <div class="pills" id="dimPills" role="group" aria-label="Breakdown"></div>
+      <div class="seglist" id="segList"></div>
+      <div class="note" id="segNote"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="line" id="rush" style="background:var(--paper-2)"><div class="wrap">
+  <div class="line-head"><span class="badge" style="background:var(--l2)">2</span><h2>Rush hour</h2><div class="sub">hour × weekday timetable · daily ridership</div></div>
+  <p class="intro">Traffic peaks in the afternoon, but <b>buying peaks in the morning</b>: conversion is highest at 09:00 UTC and the four hours 07–10 hold 29% of all purchases. Switch the timetable between traffic, conversion and revenue to see the two rush hours separate.</p>
+  <div class="panel">
+    <div class="pills" id="ttPills" role="group" aria-label="Timetable metric"></div>
+    <div class="scroll"><div class="tt" id="timetable" style="min-width:340px"></div></div>
+    <div class="ramp"><span>low</span><i id="ttRamp"></i><span>high</span><span id="ttPeak" style="margin-left:12px"></span></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="pills" id="dayPills" role="group" aria-label="Daily metric"></div>
+    <svg id="dailySvg" viewBox="0 0 1000 300" role="img" aria-label="Daily trend"></svg>
+    <div class="note">Hover for a day's numbers. Mid-November is a sale weekend (views triple on 15–17 Nov), but look closely: <b style="color:var(--ink)">no purchase at all is logged on 15 Nov</b>, despite 5.7M views and 468k add-to-carts, and the next two days are unusually high. That pattern points to a logging gap, so the 17 Nov peak (8.1× the median day) should not be read as one day's demand.</div>
+  </div>
+</div></section>
+
+<section class="line" id="return"><div class="wrap">
+  <div class="line-head"><span class="badge" style="background:var(--l3)">3</span><h2>Who comes back</h2><div class="sub">weekly cohorts · return rides</div></div>
+  <p class="intro">Each row is the group of people whose first event fell in that week; each cell is the share active again <i>n</i> weeks later. About <b>a quarter of visitors return the next week</b> and roughly a fifth are still around a month later. Buyers are rarer repeaters: <b>13% buy again the next week</b>.</p>
+  <div class="panel">
+    <div class="pills" id="cohPills" role="group" aria-label="Cohort type"></div>
+    <div class="scroll"><table class="coh" id="cohort"></table></div>
+    <div class="note">Rows are right-censored: later cohorts have had fewer weeks to come back. Hover a cell for its cohort size.</div>
+  </div>
+</div></section>
+
+<section class="line" id="zones" style="background:var(--paper-2)"><div class="wrap">
+  <div class="line-head"><span class="badge" style="background:var(--l4)">4</span><h2>Who pays the fares</h2><div class="sub">RFM segments · revenue concentration</div></div>
+  <p class="intro">Buyers are scored on <b>R</b>ecency, <b>F</b>requency and <b>M</b>onetary value (quintiles, in SQL) and grouped into ten segments. <b>Champions are 3.8% of buyers but 21.6% of revenue.</b> The flip side: a third of buyers ordered more than once, and they bring in 70% of revenue.</p>
+  <div class="two">
+    <div class="panel">
+      <svg id="rfmSvg" viewBox="0 0 620 430" role="img" aria-label="RFM segments: share of customers vs share of revenue"></svg>
+      <div class="note" id="rfmNote">Click a segment for its profile.</div>
+    </div>
+    <div class="panel">
+      <div style="font-weight:800;font-size:20px;margin-bottom:4px">The busy few</div>
+      <div class="note" style="margin:0 0 8px">Share of revenue earned by the top x% of each group (Lorenz view).</div>
+      <svg id="lorenzSvg" viewBox="0 0 420 360" role="img" aria-label="Revenue concentration curves"></svg>
+      <div class="stat-row" id="paretoStats"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="line" id="service"><div class="wrap">
+  <div class="line-head"><span class="badge sq" style="background:var(--ink)">i</span><h2>Planned service changes</h2><div class="sub">five recommendations · each with its assumption</div></div>
+  <p class="intro">Every recommendation pairs a <b>measured finding</b> with an <b>explicit assumption</b> and the impact that assumption implies. They are what-if sizes, not forecasts: change the assumption and the number changes with it. Open a row to see both.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="line" id="signal" style="background:var(--paper-2)"><div class="wrap">
+  <div class="line-head"><span class="badge sq" style="background:var(--signal-red)">B</span><h2>The signal box</h2><div class="sub">Cookie Cats · first gate at level 30 vs level 40 · 90,189 players</div></div>
+  <p class="intro">A second dataset, a real randomised test: in the mobile game Cookie Cats, players hit a gate that pauses play. Moving it from level 30 to 40 was tested on 90k new players. The rules were set first: <b>7-day retention is the primary metric</b>, 1-day retention is a guardrail (must not fall more than 1 point), game rounds is secondary, with a Holm correction across all three.</p>
+  <div class="sigbox">
+    <div class="signal">
+      <div class="lamps"><div class="lamp red" id="lampR"></div><div class="lamp amber" id="lampA"></div><div class="lamp green" id="lampG"></div></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="vsub" id="vsub"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="pills" id="forestPills" role="group" aria-label="Which players"></div>
+        <svg id="forestSvg" viewBox="0 0 700 250" role="img" aria-label="Effect of gate 40 on retention with 95% intervals"></svg>
+        <div class="note">Difference gate_40 − gate_30 in percentage points, 95% interval. The "placebo" row (players who quit before level 30 and never saw either gate) should show no effect; it shows a small one, a hint that the arms aren't perfectly balanced.</div>
+      </div>
+      <div class="checks" id="checks"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="line" id="peeking"><div class="wrap">
+  <div class="line-head"><span class="badge sq" style="background:var(--signal-amber);color:var(--ink)">!</span><h2>Why you shouldn't peek</h2><div class="sub">A/A simulations · sequential boundaries</div></div>
+  <p class="intro">Checking a running test every day and stopping at the first p &lt; 0.05 feels harmless. Below, the test statistic of A/A experiments (no real difference at all) wanders between looks. Each red trace "found an effect" that doesn't exist. Slide the number of looks.</p>
+  <div class="tool">
+    <div class="ctrl panel">
+      <label>Number of looks <span id="looksV"></span><input type="range" id="looks" min="0" max="7" step="1" value="4"></label>
+      <div><div class="big" id="fprBig"></div><div class="note" style="margin:2px 0 0">false-positive rate if you stop at the first p &lt; 0.05 (10,000 simulated A/A tests in the notebook)</div></div>
+      <div id="fprCompare" style="font-size:14px"></div>
+      <button class="btn ghost" id="reroll">Draw 40 new A/A tests</button>
+    </div>
+    <div class="panel">
+      <svg id="walkSvg" viewBox="0 0 700 300" role="img" aria-label="Random walks of z-statistics"></svg>
+      <svg id="peekSvg" viewBox="0 0 700 170" role="img" aria-label="False positive rate by number of looks"></svg>
+      <div class="note">Top: 40 fresh random A/A tests drawn in your browser, for illustration. Bottom: the notebook's results. Pocock and O'Brien–Fleming boundaries keep the error at 5% while still allowing early stopping.</div>
+    </div>
+  </div>
+
+  <div class="tool" style="margin-top:28px">
+    <div class="ctrl panel">
+      <div style="font-weight:800;font-size:20px">CUPED</div>
+      <label>Correlation with pre-period behaviour (ρ) <span id="rhoV"></span><input type="range" id="rho" min="0" max="0.95" step="0.05" value="0.35"></label>
+      <div><div class="big" id="cupedBig"></div><div class="note" style="margin:2px 0 0">less variance → the same test needs that much less traffic</div></div>
+      <div class="note" id="cupedReal" style="margin:0"></div>
+    </div>
+    <div class="panel"><svg id="cupedSvg" viewBox="0 0 700 280" role="img" aria-label="Sampling distribution before and after CUPED"></svg></div>
+  </div>
+
+  <div class="tool" style="margin-top:28px">
+    <div class="ctrl panel">
+      <div style="font-weight:800;font-size:20px">Plan your next test</div>
+      <label>Baseline rate (%) <input type="number" id="pBase" step="0.1" min="0.1" max="99"></label>
+      <label>Players per arm <input type="number" id="nArm" step="1000" min="100"></label>
+      <label>Relative lift you care about (%) <input type="number" id="lift" step="0.5" min="0.1"></label>
+      <div class="note" style="margin:0">α = 0.05 two-sided, power 80%. Defaults are Cookie Cats' 7-day retention.</div>
+    </div>
+    <div class="panel">
+      <div class="stat-row">
+        <div class="stat"><div class="n" id="mdeOut"></div><div class="l">smallest effect this test can reliably detect (absolute)</div></div>
+        <div class="stat"><div class="n" id="nOut"></div><div class="l">players per arm needed to detect your lift</div></div>
+      </div>
+      <div class="note" id="planNote"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="line" id="fine" style="background:var(--paper-2)"><div class="wrap">
+  <div class="line-head"><span class="badge sq" style="background:var(--ink-2)">?</span><h2>Fine print</h2></div>
+  <div class="fine" style="margin-top:18px">
+    <p><b>All event analysis is SQL.</b> 22 DuckDB queries (in <code>sql/</code>) load 110M rows, de-duplicate, build sessions with window functions, and compute every table on this page. Python is used only for statistics, simulations and charts. The full run takes about 11 minutes on a 4-CPU Kaggle machine.</p>
+    <p><b>Sessions are ours, not the site's.</b> The log has a site session id, but it splits one browsing burst into several pieces. Our 30-minute-gap sessions contain a single site session 84% of the time; 98% of site sessions sit inside one of ours.</p>
+    <p><b>Purchases without a cart.</b> 32% of purchase sessions have no add-to-cart event (buy-now buttons or logging gaps). The strict view → cart → purchase funnel excludes them; "session conversion" counts them.</p>
+    <p><b>Messy fields.</b> 32% of events have no category (shown as "unknown"), 14% no brand, and 256k rows have a price ≤ 0. Prices are in the dataset's own unit; the currency isn't documented, so revenue is shown without a symbol.</p>
+    <p><b>A hole in the log.</b> 15 November has 5.7M views and 468k carts but zero purchases; 16–17 November are unusually high. A sale weekend plus a gap in purchase logging is the likeliest story, so the "best day" and anything daily around those dates should be read with care. Totals are unaffected if the purchases were only delayed.</p>
+    <p><b>Times are UTC.</b> The store's timezone isn't documented, so the "morning" peak may be shifted.</p>
+    <p><b>Recommendations are scenarios.</b> Each impact follows from a stated assumption (e.g. reminders recover 10% of lost carts). They show which levers are big, not what will happen.</p>
+    <p><b>The A/B test has a balance warning.</b> The arms are 50.4/49.6 (sample-ratio check p = 0.009). That is below the strict alert threshold of 0.001 but enough to recommend checking the assignment logs, and the "placebo" segment shows a small difference too.</p>
+    <p><b>Reproduce.</b> One Kaggle notebook (<code>FAST_MODE</code> for a 2% sample). <code>pytest</code> re-derives every number on this page from the published tables, including the full A/B readout from the arm counts alone.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">The Store Line · built by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a> · <a href="https://github.com/Ishmam0Ahmed/ecommerce-product-analytics">source, SQL &amp; notebook</a> · data: REES46 eCommerce behaviour (Kaggle) and Cookie Cats A/B test (Kaggle).</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>window.STORE = /*__DATA__*/null;</script>
+<script>
+(function () {
+const D = window.STORE;
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const svg = (tag, a = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+const txt = (parent, x, y, s, a = {}) => { const t = svg("text", Object.assign({ x, y }, a), parent); t.textContent = s; return t; };
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "k" : String(Math.round(n));
+const comma = n => Math.round(n).toLocaleString("en-US");
+const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const pp = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + " pp";
+const C = { l1: "#1d5fc4", l2: "#c95f00", l3: "#9b2fae", l4: "#178a4a", ink: "#16171b", ink2: "#4a4c55", ink3: "#83858e", rule: "#d9d7cf", red: "#d32f2f", amber: "#f0a500" };
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+function pills(el, items, onPick, start) {
+  el.innerHTML = items.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === start}">${l}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".pill"); if (!b) return; el.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(b.dataset.k); };
+}
+function ramp(c1, c2, t) { // interpolate two hex colours
+  const a = c1.match(/\w\w/g).map(h => parseInt(h, 16)), b = c2.match(/\w\w/g).map(h => parseInt(h, 16));
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+}
+const K = D.kpis, F = D.metrics.funnel;
+
+/* ================= hero map ================= */
+(function hero() {
+  const s = $("#heroMap"), y = 120;
+  const st = [
+    { x: 70, name: "Entrance", n: F.sessions, lab: "sessions" },
+    { x: 400, name: "View", n: F.sessions_with_view, lab: "viewed a product" },
+    { x: 730, name: "Cart", n: F.sessions_view_cart, lab: "added to cart" },
+    { x: 1040, name: "Checkout", n: F.sessions_view_cart_purchase, lab: "bought" },
+  ];
+  svg("path", { d: `M${st[0].x} ${y} H${st[3].x}`, stroke: C.l1, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, s);
+  // exit spurs
+  [[1, F.sessions_with_view - F.sessions_view_cart], [2, F.sessions_view_cart - F.sessions_view_cart_purchase]].forEach(([i, n]) => {
+    const x = st[i].x;
+    svg("path", { d: `M${x} ${y} q 30 0 50 40 L ${x + 110} ${y + 100}`, stroke: C.ink3, "stroke-width": 6, fill: "none", "stroke-dasharray": "2 9", "stroke-linecap": "round" }, s);
+    txt(s, x + 120, y + 108, `${fmt(n)} get off`, { "font-size": 15, fill: C.ink2, "font-weight": 600 });
+  });
+  st.forEach((p, i) => {
+    svg("circle", { cx: p.x, cy: y, r: i === 3 ? 20 : 15, fill: "#fff", stroke: C.ink, "stroke-width": 6 }, s);
+    txt(s, p.x, y - 40, p.name, { "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: C.ink });
+    txt(s, p.x, y - 18, `${fmt(p.n)} ${p.lab}`, { "text-anchor": "middle", "font-size": 14, fill: C.ink2 });
+  });
+  // riders: dots travel; most leave at the spurs
+  const g = svg("g", {}, s);
+  const riders = [];
+  for (let i = 0; i < 46; i++) riders.push({ t: Math.random(), speed: .0016 + Math.random() * .0012, fate: Math.random() });
+  const pCart = F.sessions_view_cart / F.sessions_with_view, pBuy = F.sessions_view_cart_purchase / F.sessions_view_cart;
+  const dots = riders.map(() => svg("circle", { r: 5, fill: C.l2 }, g));
+  function pos(r) {
+    const stopAt = r.fate < 1 - pCart ? 1 : r.fate < 1 - pCart * (1 - pBuy) ? 2 : 3;
+    const xEnd = st[stopAt].x, total = (xEnd - st[0].x) + (stopAt < 3 ? 150 : 0);
+    const d = r.t * total, along = Math.min(d, xEnd - st[0].x);
+    if (d <= xEnd - st[0].x) return [st[0].x + along, y, 1];
+    const k = (d - (xEnd - st[0].x)) / 150;
+    return [xEnd + k * 110, y + k * 100, 1 - k];
+  }
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(50, now - last); last = now;
+    riders.forEach((r, i) => {
+      r.t += r.speed * dt / 16; if (r.t > 1) { r.t = 0; r.fate = Math.random(); }
+      const [x, yy, o] = pos(r); dots[i].setAttribute("cx", x); dots[i].setAttribute("cy", yy); dots[i].setAttribute("opacity", Math.max(0, o));
+      dots[i].setAttribute("fill", r.fate >= 1 - pCart * pBuy ? C.l4 : C.l2);
+    });
+    requestAnimationFrame(frame);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(frame);
+  txt(s, 70, 238, "● still riding / got off     ", { "font-size": 13, fill: C.l2 });
+  txt(s, 262, 238, "● reached checkout", { "font-size": 13, fill: C.l4 });
+})();
+
+/* ================= departure board ================= */
+(function board() {
+  const rows = [
+    ["Events", comma(K.events)], ["Shoppers", comma(K.users)], ["Sessions", comma(K.sessions)],
+    ["Revenue", fmt(K.revenue)], ["Session conversion", pct(K.session_conversion, 2)], ["Avg order value", K.aov.toFixed(2)],
+  ];
+  const el = $("#boardRows");
+  el.innerHTML = rows.map(([l, v], i) => `<div class="brow"><div class="lbl">${l}</div><div class="flaps" data-v="${v}" id="fl${i}">${[...v].map(() => '<span class="flap"> </span>').join("")}</div></div>`).join("");
+  const CH = "0123456789.,%MBk ";
+  function spin(box, delay) {
+    const target = box.dataset.v, cells = [...box.children];
+    cells.forEach((c, i) => {
+      let n = 6 + Math.floor(Math.random() * 10) + i;
+      const step = () => {
+        if (n-- <= 0) { c.textContent = target[i]; c.classList.remove("flip"); return; }
+        c.textContent = CH[Math.floor(Math.random() * CH.length)];
+        c.classList.remove("flip"); void c.offsetWidth; c.classList.add("flip");
+        setTimeout(step, 55);
+      };
+      setTimeout(step, delay + i * 20);
+    });
+  }
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { [...el.querySelectorAll(".flaps")].forEach((b, i) => spin(b, i * 160)); io.disconnect(); } });
+  io.observe(el);
+  const tick = () => { const d = new Date(); $("#clock").textContent = d.toUTCString().slice(17, 22) + " UTC"; };
+  tick(); setInterval(tick, 15000);
+})();
+
+/* ================= funnel line ================= */
+const DIMS = {
+  category: { label: "Category", rows: D.funnel_by_category, key: "segment" },
+  price: { label: "Price band", rows: D.funnel_by_price_band, key: "segment" },
+  brand: { label: "Brand (top 15)", rows: D.funnel_by_brand.filter(r => r.segment !== "other / unknown"), key: "segment" },
+  visitor: { label: "First vs returning", rows: D.new_vs_returning, key: "visitor_type" },
+};
+let dim = "category", seg = null;
+function drawFunnel() {
+  const s = $("#funnelSvg"); s.innerHTML = "";
+  let stations, title, note;
+  if (!seg) {
+    stations = [["Viewed", F.sessions_with_view], ["Carted", F.sessions_view_cart], ["Bought", F.sessions_view_cart_purchase]];
+    title = "All sessions"; note = `Session funnel: of sessions that viewed a product, ${pct(F.view_to_cart_rate)} added to cart and ${pct(F.cart_to_purchase_rate)} of those bought. Pick a row on the right to ride a branch.`;
+  } else if (dim === "visitor") {
+    stations = [["Viewed", seg.s_view], ["Carted", seg.s_view_cart], ["Bought", seg.s_purchase]];
+    title = seg.visitor_type; note = `${seg.visitor_type}s: ${pct(seg.view_to_cart)} add to cart, ${pct(seg.conversion, 2)} of sessions end in a purchase (95% CI ${pct(seg.conv_ci_low, 2)}–${pct(seg.conv_ci_high, 2)}).`;
+  } else {
+    stations = [["Viewed", seg.views], ["Carted", seg.carts], ["Bought from cart", seg.carts * seg.cart_to_purchase]];
+    title = `${DIMS[dim].label}: ${seg.segment}`;
+    note = `Product-level funnel (user × product, not sessions): ${pct(seg.view_to_cart, 2)} of viewed products are carted and ${pct(seg.cart_to_purchase, 1)} of carted products are bought. Counting buy-now purchases too, ${pct(seg.view_to_purchase, 2)} of views end in a purchase. This branch earns ${pct(seg.share_of_revenue)} of revenue.`;
+  }
+  txt(s, 20, 34, title, { "font-size": 20, "font-weight": 800, fill: C.ink });
+  const y = 150, xs = [70, 320, 570], max = stations[0][1];
+  svg("path", { d: `M${xs[0]} ${y} H${xs[2]}`, stroke: C.l1, "stroke-width": 12, "stroke-linecap": "round" }, s);
+  stations.forEach(([name, n], i) => {
+    const r = 10 + 34 * Math.sqrt(n / max);
+    const c = svg("circle", { cx: xs[i], cy: y, r: 0, fill: "#fff", stroke: C.ink, "stroke-width": 5 }, s);
+    c.animate([{ r: 0 }, { r }], { duration: 450, delay: i * 120, fill: "forwards", easing: "ease-out" });
+    setTimeout(() => c.setAttribute("r", r), 460 + i * 120);
+    txt(s, xs[i], y - 62, name, { "text-anchor": "middle", "font-size": 17, "font-weight": 800 });
+    txt(s, xs[i], y + 70, fmt(n), { "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: C.ink });
+    if (i > 0) {
+      const rate = n / stations[i - 1][1], mid = (xs[i] + xs[i - 1]) / 2;
+      svg("rect", { x: mid - 44, y: y - 15, width: 88, height: 30, rx: 15, fill: C.ink }, s);
+      txt(s, mid, y + 6, pct(rate, rate < .1 ? 2 : 1), { "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#fff" });
+      svg("path", { d: `M${mid} ${y + 15} q 0 40 30 60`, stroke: C.ink3, "stroke-width": 4, fill: "none", "stroke-dasharray": "2 7", "stroke-linecap": "round" }, s);
+      txt(s, mid + 36, y + 84, `${pct(1 - rate, 0)} off`, { "font-size": 13, fill: C.ink2 });
+    }
+  });
+  txt(s, 20, 290, "station size ∝ √count · badge = share continuing to next station", { "font-size": 12, fill: C.ink3 });
+  $("#funnelNote").textContent = note;
+}
+function drawSegs() {
+  const d = DIMS[dim], rows = d.rows, el = $("#segList");
+  const val = r => dim === "visitor" ? r.conversion : r.view_to_purchase;
+  const max = Math.max(...rows.map(val)) * 1.1;
+  const overall = dim === "visitor" ? F.session_conversion_rate : rows.reduce((a, r) => a + r.purchases, 0) / rows.reduce((a, r) => a + r.views, 0);
+  el.innerHTML = rows.map((r, i) => {
+    const v = val(r);
+    return `<button type="button" class="segrow" data-i="${i}" aria-pressed="${seg === r}"><span>${r[d.key]}</span><span class="bar"><i style="width:${100 * v / max}%"></i><u style="left:${100 * overall / max}%"></u></span><span class="v">${pct(v, 2)}</span></button>`;
+  }).join("");
+  el.onclick = e => { const b = e.target.closest(".segrow"); if (!b) return; const r = rows[+b.dataset.i]; seg = seg === r ? null : r; drawSegs(); drawFunnel(); };
+  $("#segNote").textContent = dim === "visitor" ? "Bar = share of sessions that end in a purchase. Line = all sessions." : `Bar = share of product views that end in a purchase. Line = overall rate for this breakdown. Click a row again to return to all sessions.`;
+}
+pills($("#dimPills"), Object.entries(DIMS).map(([k, v]) => [k, v.label]), k => { dim = k; seg = null; drawSegs(); drawFunnel(); }, dim);
+drawSegs(); drawFunnel();
+
+/* ================= timetable ================= */
+const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+let ttm = "views";
+function drawTT() {
+  const el = $("#timetable"), H = D.heatmap;
+  const get = r => ttm === "views" ? r.views : ttm === "conv" ? r.session_conversion : r.revenue;
+  const vals = H.map(get), lo = Math.min(...vals), hi = Math.max(...vals);
+  const col = ttm === "views" ? ["f5f4ef", "1d5fc4"] : ttm === "conv" ? ["f5f4ef", "178a4a"] : ["f5f4ef", "c95f00"];
+  $("#ttRamp").style.background = `linear-gradient(90deg,#${col[0]},#${col[1]})`;
+  let html = '<div></div>' + Array.from({ length: 24 }, (_, h) => `<div class="h">${h % 3 === 0 ? String(h).padStart(2, "0") : ""}</div>`).join("");
+  for (let d = 1; d <= 7; d++) {
+    html += `<div class="d">${DOW[d - 1]}</div>`;
+    for (let h = 0; h < 24; h++) {
+      const r = H.find(x => x.dow === d && x.hr === h), v = get(r), t = (v - lo) / (hi - lo || 1);
+      html += `<div class="c" data-d="${d}" data-h="${h}" style="background:${ramp(col[0], col[1], Math.pow(t, .8))}"></div>`;
+    }
+  }
+  el.innerHTML = html;
+  el.querySelectorAll(".c").forEach(c => {
+    c.onmousemove = e => { const r = H.find(x => x.dow === +c.dataset.d && x.hr === +c.dataset.h); showTip(e, `<b>${DOW[r.dow - 1]} ${String(r.hr).padStart(2, "0")}:00 UTC</b><br>${comma(r.views)} views · ${comma(r.sessions)} sessions<br>conversion ${pct(r.session_conversion, 2)} · revenue ${fmt(r.revenue)}`); };
+    c.onmouseleave = hideTip;
+  });
+  const top = H.reduce((a, b) => get(b) > get(a) ? b : a);
+  $("#ttPeak").textContent = `busiest cell: ${DOW[top.dow - 1]} ${String(top.hr).padStart(2, "0")}:00`;
+}
+pills($("#ttPills"), [["views", "Traffic (views)"], ["conv", "Session conversion"], ["rev", "Revenue"]], k => { ttm = k; drawTT(); }, ttm);
+drawTT();
+
+/* ================= daily ================= */
+let dm = "revenue";
+function drawDaily() {
+  const s = $("#dailySvg"); s.innerHTML = "";
+  const W = 1000, Hh = 300, m = { l: 60, r: 20, t: 20, b: 36 }, days = D.daily;
+  const v = days.map(d => d[dm]), max = Math.max(...v) * 1.08;
+  const x = i => m.l + i * (W - m.l - m.r) / (days.length - 1), y = val => Hh - m.b - val / max * (Hh - m.t - m.b);
+  for (let k = 0; k <= 4; k++) { const yy = y(max * k / 4); svg("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: C.rule }, s); txt(s, m.l - 8, yy + 4, fmt(max * k / 4), { "text-anchor": "end", "font-size": 11, fill: C.ink3 }); }
+  days.forEach((d, i) => { if (d.day.endsWith("-01") || d.day.endsWith("-15")) txt(s, x(i), Hh - 12, d.day.slice(5).replace("-", "/"), { "text-anchor": "middle", "font-size": 11, fill: C.ink3 }); });
+  const col = dm === "revenue" ? C.l2 : dm === "views" ? C.l1 : C.l3;
+  const path = days.map((d, i) => `${i ? "L" : "M"}${x(i)} ${y(d[dm])}`).join("");
+  svg("path", { d: path + `L${x(days.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z`, fill: col, opacity: .1 }, s);
+  const p = svg("path", { d: path, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, s);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 900, fill: "forwards" });
+  const bi = v.indexOf(Math.max(...v));
+  svg("circle", { cx: x(bi), cy: y(v[bi]), r: 5, fill: col, stroke: "#fff", "stroke-width": 2 }, s);
+  txt(s, x(bi) - 8, y(v[bi]) + 4, `${days[bi].day.slice(5).replace("-", "/")}: ${fmt(v[bi])}`, { "text-anchor": "end", "font-size": 13, "font-weight": 700, fill: C.ink });
+  const gi = days.findIndex(d => d.purchases === 0);
+  if (gi >= 0 && dm === "revenue") {
+    svg("line", { x1: x(gi), x2: x(gi), y1: y(0), y2: y(max * .55), stroke: C.red, "stroke-dasharray": "3 3" }, s);
+    svg("circle", { cx: x(gi), cy: y(0), r: 5, fill: "#fff", stroke: C.red, "stroke-width": 2 }, s);
+    txt(s, x(gi) - 8, y(max * .55) - 6, "15 Nov: 0 purchases logged", { "text-anchor": "end", "font-size": 12.5, "font-weight": 700, fill: C.red });
+  }
+  const cross = svg("line", { y1: m.t, y2: Hh - m.b, stroke: C.ink, "stroke-width": 1, opacity: 0 }, s);
+  const hit = svg("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: Hh - m.t - m.b, fill: "transparent" }, s);
+  hit.addEventListener("mousemove", e => {
+    const b = s.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * W, i = Math.max(0, Math.min(days.length - 1, Math.round((px - m.l) / ((W - m.l - m.r) / (days.length - 1)))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", .4);
+    const d = days[i]; showTip(e, `<b>${d.day}</b><br>revenue ${fmt(d.revenue)} · purchases ${comma(d.purchases)}<br>views ${comma(d.views)} · active users ${comma(d.active_users)}`);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+}
+pills($("#dayPills"), [["revenue", "Revenue"], ["views", "Product views"], ["active_users", "Active users"]], k => { dm = k; drawDaily(); }, dm);
+drawDaily();
+
+/* ================= cohorts ================= */
+let ck = "visitors";
+function drawCohort() {
+  const c = D.cohorts[ck], t = $("#cohort"), col = ck === "visitors" ? "9b2fae" : "178a4a";
+  const maxOff = Math.max(...c.retention.flatMap(r => r.slice(1).filter(v => v != null)));
+  t.innerHTML = `<tr><th class="l">first week</th><th>size</th>${c.weeks.map(w => `<th>wk ${w}</th>`).join("")}</tr>` +
+    c.cohorts.map((co, i) => `<tr><td class="l">${co}</td><td class="l">${fmt(c.sizes[i])}</td>${c.retention[i].map((v, w) => {
+      if (v == null) return "<td></td>";
+      const tt = w === 0 ? 1 : v / maxOff, bg = w === 0 ? "#e6e4dc" : ramp("f5f4ef", col, Math.min(1, tt));
+      return `<td data-i="${i}" data-w="${w}" style="background:${bg};color:${tt > .55 && w ? "#fff" : C.ink}">${w === 0 ? "100" : (v * 100).toFixed(0)}</td>`;
+    }).join("")}</tr>`).join("");
+  t.querySelectorAll("td[data-w]").forEach(td => {
+    td.onmousemove = e => { const i = +td.dataset.i, w = +td.dataset.w; showTip(e, `<b>cohort ${c.cohorts[i]}</b> · ${comma(c.sizes[i])} ${ck}<br>${w === 0 ? "first week" : `${pct(c.retention[i][w])} active in week ${w}`}`); };
+    td.onmouseleave = hideTip;
+  });
+}
+pills($("#cohPills"), [["visitors", "Visitors: came back"], ["buyers", "Buyers: bought again"]], k => { ck = k; drawCohort(); }, ck);
+drawCohort();
+
+/* ================= RFM ================= */
+(function rfm() {
+  const s = $("#rfmSvg"), segs = [...D.rfm_segments].sort((a, b) => b.share_revenue - a.share_revenue);
+  const m = { l: 140, r: 50, t: 34 }, rowH = 38, W = 620, max = Math.max(...segs.flatMap(x => [x.share_customers, x.share_revenue]));
+  const x = v => m.l + v / max * (W - m.l - m.r);
+  [[C.l1, "share of customers"], [C.l2, "share of revenue"]].forEach(([c, l], i) => { svg("rect", { x: m.l + i * 170, y: 6, width: 12, height: 12, rx: 2, fill: c }, s); txt(s, m.l + i * 170 + 18, 16, l, { "font-size": 13, fill: C.ink2 }); });
+  segs.forEach((g, i) => {
+    const y0 = m.t + i * rowH, grp = svg("g", { style: "cursor:pointer" }, s);
+    svg("rect", { x: 0, y: y0 - 2, width: W, height: rowH - 2, fill: "transparent" }, grp);
+    txt(grp, m.l - 10, y0 + 20, g.segment, { "text-anchor": "end", "font-size": 14, "font-weight": 600, fill: C.ink });
+    [[g.share_customers, C.l1, 4], [g.share_revenue, C.l2, 18]].forEach(([v, c, dy]) => {
+      const r = svg("rect", { x: m.l, y: y0 + dy, width: 0, height: 12, rx: 3, fill: c }, grp);
+      r.animate([{ width: "0px" }, { width: (x(v) - m.l) + "px" }], { duration: 600, delay: i * 40, fill: "forwards" });
+      setTimeout(() => r.setAttribute("width", x(v) - m.l), 650 + i * 40);
+      txt(grp, x(v) + 5, y0 + dy + 10, pct(v), { "font-size": 11.5, fill: C.ink2, "font-family": "IBM Plex Mono" });
+    });
+    grp.onclick = () => {
+      $("#rfmNote").innerHTML = `<b style="color:${C.ink}">${g.segment}</b>: ${comma(g.customers)} buyers · ${g.avg_orders.toFixed(1)} orders each · last order ${g.avg_recency_days.toFixed(0)} days before the end · ${g.avg_revenue_per_customer.toFixed(0)} revenue per buyer (median ${g.median_revenue_per_customer.toFixed(0)}).`;
+    };
+  });
+})();
+
+/* ================= Lorenz ================= */
+(function lorenz() {
+  const s = $("#lorenzSvg"), W = 420, Hh = 360, m = { l: 46, r: 14, t: 14, b: 40 };
+  const x = v => m.l + v * (W - m.l - m.r), y = v => Hh - m.b - v * (Hh - m.t - m.b);
+  for (let k = 0; k <= 4; k++) { svg("line", { x1: m.l, x2: W - m.r, y1: y(k / 4), y2: y(k / 4), stroke: C.rule }, s); txt(s, m.l - 6, y(k / 4) + 4, (k * 25) + "%", { "text-anchor": "end", "font-size": 11, fill: C.ink3 }); txt(s, x(k / 4), Hh - m.b + 16, (k * 25) + "%", { "text-anchor": "middle", "font-size": 11, fill: C.ink3 }); }
+  txt(s, (m.l + W) / 2, Hh - 4, "top x% of entities", { "text-anchor": "middle", "font-size": 12, fill: C.ink2 });
+  svg("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: C.ink3, "stroke-dasharray": "4 4" }, s);
+  txt(s, x(.62), y(.56), "equal shares", { "font-size": 11, fill: C.ink3, transform: `rotate(-38 ${x(.62)} ${y(.56)})` });
+  const cols = { product: C.l2, brand: C.l3, customer: C.l1 };
+  ["customer", "product", "brand"].forEach((ent, k) => {
+    const pts = [[0, 0], ...D.pareto_curve.filter(p => p.entity === ent).map(p => [p.top_pct_of_entities / 100, p.cum_share_of_revenue])];
+    const p = svg("path", { d: pts.map(([a, b], i) => `${i ? "L" : "M"}${x(a)} ${y(b)}`).join(""), fill: "none", stroke: cols[ent], "stroke-width": 3 }, s);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1100, delay: k * 200, fill: "forwards" });
+    const lab = ent === "customer" ? [.3, .78, 16] : ent === "product" ? [.16, .96, 22] : [.012, .62, 0];
+    txt(s, x(lab[0]) + 6, y(lab[1]) + lab[2], (ent === "brand" ? "← " : "") + ent + "s", { "font-size": 13, "font-weight": 700, fill: cols[ent] });
+  });
+  $("#paretoStats").innerHTML = D.pareto_summary.map(p => `<div class="stat"><div class="n" style="color:${cols[p.entity]};font-size:30px">${pct(p.top1pct_share, 0)}</div><div class="l">of revenue from the top 1% of ${p.entity}s (Gini ${p.gini.toFixed(2)})</div></div>`).join("");
+})();
+
+/* ================= service board ================= */
+(function service() {
+  const el = $("#svc");
+  el.innerHTML = D.recommendations.map((r, i) => {
+    const imp = r.impact_revenue_pct != null ? `+${(r.impact_revenue_pct * 100).toFixed(r.impact_revenue_pct < .01 ? 2 : 1)}%<small>revenue, if the assumption holds</small>` : `not sized<small>risk protection</small>`;
+    return `<button type="button" class="svc-row" aria-expanded="false" data-i="${i}"><span class="id">${r.id}</span><span class="t">${r.title}</span><span class="imp">${imp}</span><span class="chev">›</span></button>
+      <div class="svc-detail" id="svcd${i}"><p style="margin:0 0 6px"><b>Finding:</b> ${r.finding}</p><p style="margin:0"><b>Assumption:</b> ${r.assumption}${r.impact_conversion_pct ? ` → conversion +${(r.impact_conversion_pct * 100).toFixed(1)}%` : ""}${r.extra_purchases ? ` → ${comma(r.extra_purchases)} extra purchases` : ""}.</p></div>`;
+  }).join("");
+  el.onclick = e => { const b = e.target.closest(".svc-row"); if (!b) return; const open = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", !open); $("#svcd" + b.dataset.i).classList.toggle("on", !open); };
+})();
+
+/* ================= signal box ================= */
+const AB = D.ab_test, FR = AB.frequentist;
+(function signal() {
+  const ship = AB.decision.startsWith("SHIP"), noShip = AB.decision.startsWith("DON'T");
+  $("#lampR").classList.toggle("on", noShip); $("#lampG").classList.toggle("on", ship);
+  $("#lampA").classList.toggle("on", AB.srm.status !== "OK");
+  $("#verdict").textContent = noShip ? "Don't ship gate 40" : ship ? "Ship it" : "Inconclusive";
+  $("#vsub").innerHTML = `keep the gate at level 30<br>amber: balance check says WATCH`;
+  const r7 = FR.retention_7, r1 = FR.retention_1, b7 = AB.bayesian.retention_7, holm7 = D.metrics.holm_r7;
+  $("#checks").innerHTML = [
+    ["Primary · 7-day retention", pp(r7.diff), `${pct(r7.p_A, 1)} → ${pct(r7.p_B, 1)} · 95% CI ${pp(r7.ci_low)} to ${pp(r7.ci_high)} · Holm p = ${holm7.toFixed(4)}`, C.red],
+    ["Bayesian view", `P(B better) = ${(b7.prob_B_better * 100).toFixed(2)}%`, `Beta(1,1) priors, 400k draws · expected loss if we ship: ${(b7.expected_loss_choose_B * 100).toFixed(2)} pp`, C.red],
+    ["Guardrail · 1-day retention", AB.guardrail.non_inferior ? "passes" : "can't rule out harm", `${pp(r1.diff)}, CI ${pp(r1.ci_low)} to ${pp(r1.ci_high)}: lower bound sits past the −1 pp margin`, C.amber],
+    ["Balance (SRM)", `${(AB.srm.share_B * 100).toFixed(1)}% / ${(100 - AB.srm.share_B * 100).toFixed(1)}%`, `χ² = ${AB.srm.chi2.toFixed(2)}, p = ${AB.srm.p.toFixed(4)}: under the 0.001 alert, worth a log check`, C.amber],
+    ["Secondary · game rounds", `${FR.gamerounds.diff >= 0 ? "+" : "−"}${Math.abs(FR.gamerounds.diff).toFixed(2)} rounds`, `means ${FR.gamerounds.mean_A.toFixed(1)} vs ${FR.gamerounds.mean_B.toFixed(1)} (winsorised p99.9) · p = ${FR.gamerounds.p_value.toFixed(2)}`, C.ink3],
+    ["Bootstrap check", `CI ${pp(AB.bootstrap.retention_7.ci_low)} to ${pp(AB.bootstrap.retention_7.ci_high)}`, `10,000 resamples agree with the z-test interval`, C.ink3],
+  ].map(([k, v, d, c]) => `<div class="check" style="border-left:6px solid ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+})();
+let fseg = "all players";
+function drawForest() {
+  const s = $("#forestSvg"); s.innerHTML = "";
+  const rows = AB.segments.table.filter(r => r.segment === fseg);
+  const W = 700, m = { l: 170, r: 30, t: 30 }, lo = -0.025, hi = 0.012;
+  const x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  for (let v = -0.02; v <= 0.01001; v += 0.005) { svg("line", { x1: x(v), x2: x(v), y1: m.t - 6, y2: 220, stroke: Math.abs(v) < 1e-9 ? C.ink : C.rule, "stroke-width": Math.abs(v) < 1e-9 ? 2 : 1 }, s); txt(s, x(v), 240, (v * 100 > 0 ? "+" : "") + (v * 100).toFixed(1), { "text-anchor": "middle", "font-size": 11, fill: C.ink3 }); }
+  txt(s, x(0) + 6, m.t - 12, "no effect", { "font-size": 11, fill: C.ink2 });
+  if (fseg === "all players") { svg("line", { x1: x(-0.01), x2: x(-0.01), y1: m.t - 6, y2: 220, stroke: C.amber, "stroke-width": 2, "stroke-dasharray": "5 4" }, s); txt(s, x(-0.01) - 4, m.t - 12, "guardrail −1 pp", { "font-size": 11, fill: "#9a6a00", "text-anchor": "end" }); }
+  rows.forEach((r, i) => {
+    const y = m.t + 40 + i * 80, sig = r.ci_high < 0 || r.ci_low > 0, col = sig ? C.red : C.ink2;
+    txt(s, m.l - 12, y - 4, r.metric === "retention_7" ? "7-day retention" : "1-day retention", { "text-anchor": "end", "font-size": 15, "font-weight": 700 });
+    txt(s, m.l - 12, y + 14, `n = ${comma(r.n_A)} / ${comma(r.n_B)}`, { "text-anchor": "end", "font-size": 11, fill: C.ink3 });
+    const ln = svg("line", { x1: x(r.diff), x2: x(r.diff), y1: y, y2: y, stroke: col, "stroke-width": 4, "stroke-linecap": "round" }, s);
+    ln.animate([{ x1: x(r.diff), x2: x(r.diff) }], { duration: 1 });
+    setTimeout(() => { ln.setAttribute("x1", x(r.ci_low)); ln.setAttribute("x2", x(r.ci_high)); ln.style.transition = "all .5s"; }, 30);
+    svg("circle", { cx: x(r.diff), cy: y, r: 8, fill: col, stroke: "#fff", "stroke-width": 2 }, s);
+    txt(s, Math.max(x(r.ci_high), x(0)) + 12, y + 5, `${pp(r.diff)}  (p = ${r.p_value < .001 ? r.p_value.toExponential(1) : r.p_value.toFixed(3)})`, { "font-size": 12.5, fill: C.ink2, "font-family": "IBM Plex Mono" });
+  });
+}
+pills($("#forestPills"), [["all players", "All players"], ["30+ rounds (exposed)", "Reached level 30"], ["<30 rounds (placebo)", "Quit before 30 (placebo)"]], k => { fseg = k; drawForest(); }, fseg);
+drawForest();
+
+/* ================= peeking ================= */
+const PK = D.peeking.fpr_by_looks;
+function randn() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+let walks = [];
+function newWalks() { walks = Array.from({ length: 40 }, () => { let s = 0; return Array.from({ length: 100 }, () => (s += randn())); }); }
+function drawPeek() {
+  const li = +$("#looks").value, row = PK[li], K = row.looks;
+  $("#looksV").textContent = K; $("#fprBig").textContent = pct(row.fpr_naive, 1);
+  $("#fprBig").style.color = row.fpr_naive > .06 ? C.red : C.l4;
+  $("#fprCompare").innerHTML = `<span class="dot" style="background:${C.red}"></span>naive: ${pct(row.fpr_naive)}<br><span class="dot" style="background:${C.l1}"></span>Pocock: ${pct(row.fpr_pocock)}<br><span class="dot" style="background:${C.l4}"></span>O'Brien–Fleming: ${pct(row.fpr_obrien_fleming)}`;
+  // walks
+  const s = $("#walkSvg"); s.innerHTML = "";
+  const W = 700, H = 300, m = { l: 40, r: 10, t: 10, b: 26 }, zmax = 4;
+  const x = t => m.l + t / 100 * (W - m.l - m.r), y = z => (H - m.b + m.t) / 2 - z / zmax * (H - m.t - m.b) / 2;
+  [-1.96, 1.96].forEach(z => { svg("line", { x1: m.l, x2: W - m.r, y1: y(z), y2: y(z), stroke: C.red, "stroke-dasharray": "5 4" }, s); });
+  txt(s, W - m.r, y(1.96) - 5, "p < 0.05", { "text-anchor": "end", "font-size": 11, fill: C.red });
+  svg("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: C.rule }, s);
+  txt(s, m.l - 6, y(0) + 4, "z", { "text-anchor": "end", "font-size": 12, fill: C.ink3 });
+  txt(s, (m.l + W) / 2, H - 6, "data collected →", { "text-anchor": "middle", "font-size": 11, fill: C.ink3 });
+  const looksAt = Array.from({ length: K }, (_, i) => Math.round((i + 1) * 100 / K));
+  looksAt.forEach(t => svg("line", { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, stroke: C.ink, opacity: .12 }, s));
+  let fp = 0;
+  walks.forEach(w => {
+    const zs = w.map((v, i) => v / Math.sqrt(i + 1));
+    const hitT = looksAt.find(t => Math.abs(zs[t - 1]) > 1.96);
+    const end = hitT || 100, col = hitT ? C.red : C.ink3;
+    if (hitT) fp++;
+    svg("path", { d: zs.slice(0, end).map((z, i) => `${i ? "L" : "M"}${x(i + 1)} ${y(Math.max(-zmax, Math.min(zmax, z)))}`).join(""), fill: "none", stroke: col, "stroke-width": hitT ? 1.8 : 1, opacity: hitT ? .95 : .35 }, s);
+    if (hitT) svg("circle", { cx: x(hitT), cy: y(Math.max(-zmax, Math.min(zmax, zs[hitT - 1]))), r: 4, fill: C.red }, s);
+  });
+  txt(s, m.l + 6, m.t + 14, `${fp} of 40 stopped early on a false alarm`, { "font-size": 13, "font-weight": 700, fill: fp ? C.red : C.ink2 });
+  // bars
+  const b = $("#peekSvg"); b.innerHTML = "";
+  const bw = (700 - 60) / PK.length, yb = v => 140 - v / .4 * 112;
+  svg("line", { x1: 40, x2: 690, y1: yb(.05), y2: yb(.05), stroke: C.ink, "stroke-dasharray": "3 3" }, b);
+  txt(b, 36, yb(.05) + 4, "5%", { "text-anchor": "end", "font-size": 11, fill: C.ink2 });
+  PK.forEach((r, i) => {
+    const x0 = 50 + i * bw;
+    [[r.fpr_naive, C.red], [r.fpr_pocock, C.l1], [r.fpr_obrien_fleming, C.l4]].forEach(([v, c], j) => {
+      svg("rect", { x: x0 + j * (bw / 3.6), y: yb(v), width: bw / 4.2, height: 140 - yb(v), fill: c, rx: 2, opacity: i === li ? 1 : .45 }, b);
+    });
+    txt(b, x0 + bw / 8.4, yb(r.fpr_naive) - 4, (r.fpr_naive * 100).toFixed(0) + "%", { "text-anchor": "middle", "font-size": 10.5, fill: C.red, "font-weight": i === li ? 700 : 400 });
+    txt(b, x0 + bw * .38, 160, r.looks + (i === 0 ? " look" : ""), { "text-anchor": "middle", "font-size": 11, fill: i === li ? C.ink : C.ink3, "font-weight": i === li ? 700 : 400 });
+  });
+}
+newWalks(); drawPeek();
+$("#looks").oninput = drawPeek;
+$("#reroll").onclick = () => { newWalks(); drawPeek(); };
+
+/* ================= CUPED ================= */
+function drawCuped() {
+  const rho = +$("#rho").value, ratio = 1 - rho * rho;
+  $("#rhoV").textContent = rho.toFixed(2); $("#cupedBig").textContent = "−" + pct(rho * rho, 0) + " variance";
+  const real = D.cuped.real_data_aa.single_covariate_pre_revenue;
+  $("#cupedReal").innerHTML = `On the real store data (October as "pre", November as "test"), pre-period revenue correlates at ρ = ${real.rho.toFixed(2)}: A/A splits showed ${pct(real.var_reduction_aa)} less variance (theory: ${pct(real.var_reduction_theory)}).`;
+  const s = $("#cupedSvg"); s.innerHTML = "";
+  const W = 700, H = 280, base = 230, sd0 = 1, sd1 = Math.sqrt(ratio), xs = v => 350 + v * 90;
+  const dens = (v, sd) => Math.exp(-v * v / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
+  const peak = dens(0, Math.max(sd1, .3));
+  const curve = sd => { let d = ""; for (let v = -3.6; v <= 3.6; v += .05) d += `${d ? "L" : "M"}${xs(v)} ${base - dens(v, sd) / peak * 190}`; return d; };
+  svg("line", { x1: 20, x2: 680, y1: base, y2: base, stroke: C.ink3 }, s);
+  svg("path", { d: curve(sd0) + `L${xs(3.6)} ${base} L${xs(-3.6)} ${base}Z`, fill: C.ink3, opacity: .18 }, s);
+  svg("path", { d: curve(sd0), fill: "none", stroke: C.ink3, "stroke-width": 2 }, s);
+  svg("path", { d: curve(sd1) + `L${xs(3.6)} ${base} L${xs(-3.6)} ${base}Z`, fill: C.l1, opacity: .22 }, s);
+  svg("path", { d: curve(sd1), fill: "none", stroke: C.l1, "stroke-width": 3 }, s);
+  txt(s, xs(-2.3), base - dens(2.3, sd0) / peak * 190 - 10, "plain estimate", { "font-size": 13, fill: C.ink2, "text-anchor": "end" });
+  txt(s, xs(sd1 * .9) + 8, base - dens(sd1 * .9, sd1) / peak * 190 - 6, "with CUPED", { "font-size": 13, fill: C.l1, "font-weight": 700 });
+  txt(s, 350, 258, "spread of the estimated effect across repeated experiments", { "text-anchor": "middle", "font-size": 12, fill: C.ink3 });
+}
+$("#rho").oninput = drawCuped; drawCuped();
+
+/* ================= power planner ================= */
+// Acklam's inverse normal CDF
+function invN(p) { const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572], c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416]; const q = p < .5 ? p : 1 - p; let x; if (q < .02425) { const t = Math.sqrt(-2 * Math.log(q)); x = (((((c[0] * t + c[1]) * t + c[2]) * t + c[3]) * t + c[4]) * t + c[5]) / ((((d[0] * t + d[1]) * t + d[2]) * t + d[3]) * t + 1); } else { const t = q - .5, r = t * t; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * t / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); } return p < .5 ? x : -x; }
+const zA = -invN(0.025), zB = -invN(0.2);
+const pw = AB.power.find(r => r.metric === "retention_7");
+$("#pBase").value = (pw.baseline * 100).toFixed(2); $("#nArm").value = pw.n_per_arm; $("#lift").value = 2;
+function plan() {
+  const p = +$("#pBase").value / 100, n = +$("#nArm").value, lift = +$("#lift").value / 100;
+  if (!(p > 0 && p < 1 && n > 0 && lift > 0)) return;
+  const mde = (zA + zB) * Math.sqrt(2 * p * (1 - p) / n);
+  const p2 = Math.min(.999, p * (1 + lift)), pbar = (p + p2) / 2;
+  const need = Math.ceil(Math.pow(zA * Math.sqrt(2 * pbar * (1 - pbar)) + zB * Math.sqrt(p * (1 - p) + p2 * (1 - p2)), 2) / Math.pow(p2 - p, 2));
+  $("#mdeOut").textContent = (mde * 100).toFixed(2) + " pp"; $("#nOut").textContent = comma(need);
+  $("#planNote").innerHTML = `That is a ${pct(mde / p, 1)} relative change. ${need > n ? `You'd need <b>${(need / n).toFixed(1)}×</b> the players you have to detect a ${pct(lift, 1)} lift.` : `You have enough players for a ${pct(lift, 1)} lift.`} Same formulas as <code>src/abstats.py</code>, which the tests check against the notebook.`;
+}
+["pBase", "nArm", "lift"].forEach(id => $("#" + id).oninput = plan); plan();
+})();
+</script>
+</body>
+</html>

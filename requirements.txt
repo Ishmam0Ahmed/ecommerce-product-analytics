@@ -1,0 +1,8 @@
+# Full analysis (Kaggle, CPU). The tests and the site build need only Python 3.11+ and pytest.
+duckdb==1.4.4
+pandas
+numpy
+scipy
+matplotlib
+kagglehub
+pytest

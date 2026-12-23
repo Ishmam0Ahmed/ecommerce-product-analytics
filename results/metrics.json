@@ -1,0 +1,1307 @@
+{
+ "meta": {
+  "fast_mode": false,
+  "user_sample_pct": 100,
+  "session_gap_min": 30,
+  "timezone": "UTC",
+  "duckdb": "1.4.4",
+  "cpus": 4,
+  "ram_gb": 32.2,
+  "ecom_dataset": "mkechinov/ecommerce-behavior-data-from-multi-category-store",
+  "ab_dataset": "yufengsui/mobile-games-ab-testing",
+  "run_started_utc": "2026-12-23 06:18"
+ },
+ "data_quality": {
+  "rows_loaded": 109950743,
+  "bad_timestamp": 0,
+  "missing_user": 0,
+  "missing_product": 0,
+  "nonpositive_price": 256761,
+  "missing_category_code": 35413780,
+  "missing_brand": 15331243,
+  "missing_session_id": 12,
+  "views": 104335509,
+  "carts": 3955446,
+  "purchases": 1659788,
+  "other_event_types": 0,
+  "first_event": "2019-10-01 00:00:00",
+  "last_event": "2019-11-30 23:59:59",
+  "users": 5316649,
+  "products": 206876,
+  "brands": 4303,
+  "malformed_csv_lines_rejected": 0,
+  "duplicate_or_invalid_rows_removed": 130739,
+  "events_clean": 109820004,
+  "median_events_per_user": 5.0,
+  "p999_events_per_user": 590.0,
+  "max_events_per_user": 22925.0,
+  "share_events_top_0_1pct_users": 0.04321413,
+  "share_purchases_top_0_1pct_users": 0.02891782
+ },
+ "sessions": {
+  "our_sessions": 18756050.0,
+  "site_sessions": 23016650.0,
+  "share_our_sessions_within_one_site_session": 0.8444714,
+  "share_site_sessions_within_one_of_ours": 0.9822762,
+  "users": 5316649.0,
+  "sessions_per_user": 3.527796,
+  "events_per_session": 5.855176,
+  "median_session_seconds": 104.0,
+  "single_event_session_share": 0.2949968
+ },
+ "funnel": {
+  "sessions": 18756054,
+  "sessions_with_view": 18747465,
+  "sessions_view_cart": 2036753,
+  "sessions_view_cart_purchase": 875543,
+  "sessions_with_purchase": 1290488,
+  "view_to_cart_rate": 0.1086415,
+  "cart_to_purchase_rate": 0.429872,
+  "session_conversion_rate": 0.06880381,
+  "purchase_sessions_without_cart_share": 0.3200278,
+  "cart_abandonment_rate": 0.5721666,
+  "ordered_funnel_sessions": 847169,
+  "revenue": 505126300.0,
+  "purchase_events": 1659703,
+  "users": 5316649,
+  "users_view": 5316128,
+  "users_view_cart": 1053761,
+  "users_view_cart_purchase": 565775,
+  "users_purchase_any": 697470,
+  "user_conversion_rate": 0.131186
+ },
+ "funnel_breakdowns": {
+  "by_category": [
+   {
+    "segment": "unknown",
+    "views": 20093866,
+    "carts": 539053,
+    "purchases": 333656,
+    "view_to_cart": 0.02682674,
+    "cart_to_purchase": 0.3419219,
+    "view_to_purchase": 0.01660487,
+    "v2p_ci_low": 0.01654909,
+    "v2p_ci_high": 0.01666083,
+    "share_of_views": 0.3564881,
+    "share_of_revenue": 0.104531
+   },
+   {
+    "segment": "electronics",
+    "views": 18046299,
+    "carts": 1078181,
+    "purchases": 642167,
+    "view_to_cart": 0.05974527,
+    "cart_to_purchase": 0.4711222,
+    "view_to_purchase": 0.03558442,
+    "v2p_ci_low": 0.03549904,
+    "v2p_ci_high": 0.03566998,
+    "share_of_views": 0.320162,
+    "share_of_revenue": 0.7556433
+   },
+   {
+    "segment": "appliances",
+    "views": 6292983,
+    "carts": 250438,
+    "purchases": 146627,
+    "view_to_cart": 0.03979639,
+    "cart_to_purchase": 0.3856843,
+    "view_to_purchase": 0.02330008,
+    "v2p_ci_low": 0.02318251,
+    "v2p_ci_high": 0.02341823,
+    "share_of_views": 0.1116447,
+    "share_of_revenue": 0.06379028
+   },
+   {
+    "segment": "apparel",
+    "views": 3348677,
+    "carts": 35013,
+    "purchases": 18869,
+    "view_to_cart": 0.01045577,
+    "cart_to_purchase": 0.2843515,
+    "view_to_purchase": 0.005634763,
+    "v2p_ci_low": 0.005555156,
+    "v2p_ci_high": 0.005715504,
+    "share_of_views": 0.05940936,
+    "share_of_revenue": 0.00357527
+   },
+   {
+    "segment": "computers",
+    "views": 3133662,
+    "carts": 84200,
+    "purchases": 48985,
+    "view_to_cart": 0.02686952,
+    "cart_to_purchase": 0.3626603,
+    "view_to_purchase": 0.01563187,
+    "v2p_ci_low": 0.01549512,
+    "v2p_ci_high": 0.01576981,
+    "share_of_views": 0.05559474,
+    "share_of_revenue": 0.05022942
+   },
+   {
+    "segment": "furniture",
+    "views": 1953162,
+    "carts": 26656,
+    "purchases": 16248,
+    "view_to_cart": 0.01364761,
+    "cart_to_purchase": 0.3122749,
+    "view_to_purchase": 0.008318818,
+    "v2p_ci_low": 0.008192403,
+    "v2p_ci_high": 0.008447167,
+    "share_of_views": 0.03465133,
+    "share_of_revenue": 0.008347406
+   },
+   {
+    "segment": "auto",
+    "views": 1128137,
+    "carts": 26444,
+    "purchases": 17582,
+    "view_to_cart": 0.02344042,
+    "cart_to_purchase": 0.3909015,
+    "view_to_purchase": 0.01558499,
+    "v2p_ci_low": 0.01535807,
+    "v2p_ci_high": 0.01581521,
+    "share_of_views": 0.02001444,
+    "share_of_revenue": 0.005244155
+   },
+   {
+    "segment": "construction",
+    "views": 899030,
+    "carts": 24948,
+    "purchases": 13537,
+    "view_to_cart": 0.02774991,
+    "cart_to_purchase": 0.3524932,
+    "view_to_purchase": 0.01505734,
+    "v2p_ci_low": 0.01480767,
+    "v2p_ci_high": 0.01531115,
+    "share_of_views": 0.01594982,
+    "share_of_revenue": 0.003985906
+   },
+   {
+    "segment": "kids",
+    "views": 756924,
+    "carts": 13791,
+    "purchases": 9386,
+    "view_to_cart": 0.01821979,
+    "cart_to_purchase": 0.3460953,
+    "view_to_purchase": 0.01240019,
+    "v2p_ci_low": 0.01215335,
+    "v2p_ci_high": 0.01265198,
+    "share_of_views": 0.0134287,
+    "share_of_revenue": 0.002775353
+   },
+   {
+    "segment": "accessories",
+    "views": 435522,
+    "carts": 5197,
+    "purchases": 3115,
+    "view_to_cart": 0.01193281,
+    "cart_to_purchase": 0.3201847,
+    "view_to_purchase": 0.007152337,
+    "v2p_ci_low": 0.006906377,
+    "v2p_ci_high": 0.00740699,
+    "share_of_views": 0.007726658,
+    "share_of_revenue": 0.0003305845
+   },
+   {
+    "segment": "sport",
+    "views": 234734,
+    "carts": 4019,
+    "purchases": 2191,
+    "view_to_cart": 0.01712151,
+    "cart_to_purchase": 0.3107738,
+    "view_to_purchase": 0.00933397,
+    "v2p_ci_low": 0.008952913,
+    "v2p_ci_high": 0.009731085,
+    "share_of_views": 0.004164449,
+    "share_of_revenue": 0.001421925
+   },
+   {
+    "segment": "country_yard",
+    "views": 17259,
+    "carts": 234,
+    "purchases": 117,
+    "view_to_cart": 0.01355814,
+    "cart_to_purchase": 0.2735043,
+    "view_to_purchase": 0.006779072,
+    "v2p_ci_low": 0.005659864,
+    "v2p_ci_high": 0.00811779,
+    "share_of_views": 0.0003061944,
+    "share_of_revenue": 5.571395e-05
+   },
+   {
+    "segment": "medicine",
+    "views": 15391,
+    "carts": 988,
+    "purchases": 585,
+    "view_to_cart": 0.06419336,
+    "cart_to_purchase": 0.402834,
+    "view_to_purchase": 0.03800923,
+    "v2p_ci_low": 0.03510173,
+    "v2p_ci_high": 0.04114729,
+    "share_of_views": 0.0002730539,
+    "share_of_revenue": 5.927898e-05
+   },
+   {
+    "segment": "stationery",
+    "views": 10509,
+    "carts": 456,
+    "purchases": 282,
+    "view_to_cart": 0.04339138,
+    "cart_to_purchase": 0.3530702,
+    "view_to_purchase": 0.02683414,
+    "v2p_ci_low": 0.02391315,
+    "v2p_ci_high": 0.03010093,
+    "share_of_views": 0.0001864417,
+    "share_of_revenue": 1.037337e-05
+   }
+  ],
+  "by_price_band": [
+   {
+    "segment": "0-10",
+    "views": 1599994,
+    "carts": 43425,
+    "purchases": 22445,
+    "view_to_cart": 0.02714073,
+    "cart_to_purchase": 0.2586528,
+    "view_to_purchase": 0.01402818,
+    "share_of_views": 0.02838572,
+    "share_of_revenue": 0.000338531
+   },
+   {
+    "segment": "10-50",
+    "views": 9743609,
+    "carts": 331865,
+    "purchases": 201904,
+    "view_to_cart": 0.03405976,
+    "cart_to_purchase": 0.3552017,
+    "view_to_purchase": 0.02072169,
+    "share_of_views": 0.1728628,
+    "share_of_revenue": 0.01581188
+   },
+   {
+    "segment": "50-100",
+    "views": 9628098,
+    "carts": 271918,
+    "purchases": 170530,
+    "view_to_cart": 0.02824213,
+    "cart_to_purchase": 0.3725903,
+    "view_to_purchase": 0.0177117,
+    "share_of_views": 0.1708135,
+    "share_of_revenue": 0.02996383
+   },
+   {
+    "segment": "100-250",
+    "views": 16111619,
+    "carts": 702674,
+    "purchases": 427774,
+    "view_to_cart": 0.04361287,
+    "cart_to_purchase": 0.4534734,
+    "view_to_purchase": 0.02655065,
+    "share_of_views": 0.2858385,
+    "share_of_revenue": 0.1926465
+   },
+   {
+    "segment": "250-500",
+    "views": 9972833,
+    "carts": 383913,
+    "purchases": 226465,
+    "view_to_cart": 0.03849588,
+    "cart_to_purchase": 0.4242706,
+    "view_to_purchase": 0.02270819,
+    "share_of_views": 0.1769295,
+    "share_of_revenue": 0.2118896
+   },
+   {
+    "segment": "500-1000",
+    "views": 6189830,
+    "carts": 248055,
+    "purchases": 141910,
+    "view_to_cart": 0.04007461,
+    "cart_to_purchase": 0.4292274,
+    "view_to_purchase": 0.02292632,
+    "share_of_views": 0.1098147,
+    "share_of_revenue": 0.3055606
+   },
+   {
+    "segment": "1000+",
+    "views": 3120172,
+    "carts": 107768,
+    "purchases": 62319,
+    "view_to_cart": 0.03453912,
+    "cart_to_purchase": 0.4332548,
+    "view_to_purchase": 0.01997294,
+    "share_of_views": 0.05535542,
+    "share_of_revenue": 0.243789
+   }
+  ],
+  "by_brand_top15": [
+   {
+    "segment": "samsung",
+    "views": 5845525,
+    "carts": 437252,
+    "purchases": 263826,
+    "view_to_cart": 0.07480115,
+    "cart_to_purchase": 0.499968,
+    "view_to_purchase": 0.04513299,
+    "share_of_revenue": 0.2002249
+   },
+   {
+    "segment": "apple",
+    "views": 4601143,
+    "carts": 338849,
+    "purchases": 201392,
+    "view_to_cart": 0.07364453,
+    "cart_to_purchase": 0.4714106,
+    "view_to_purchase": 0.04376999,
+    "share_of_revenue": 0.4725273
+   },
+   {
+    "segment": "xiaomi",
+    "views": 3075892,
+    "carts": 172406,
+    "purchases": 92369,
+    "view_to_cart": 0.05605073,
+    "cart_to_purchase": 0.411227,
+    "view_to_purchase": 0.03002999,
+    "share_of_revenue": 0.04044855
+   },
+   {
+    "segment": "huawei",
+    "views": 1149933,
+    "carts": 58627,
+    "purchases": 35377,
+    "view_to_cart": 0.05098297,
+    "cart_to_purchase": 0.491463,
+    "view_to_purchase": 0.0307644,
+    "share_of_revenue": 0.01912552
+   },
+   {
+    "segment": "lucente",
+    "views": 1125660,
+    "carts": 25314,
+    "purchases": 21877,
+    "view_to_cart": 0.02248814,
+    "cart_to_purchase": 0.4109189,
+    "view_to_purchase": 0.01943482,
+    "share_of_revenue": 0.01316364
+   },
+   {
+    "segment": "bosch",
+    "views": 733435,
+    "carts": 21550,
+    "purchases": 11591,
+    "view_to_cart": 0.02938229,
+    "cart_to_purchase": 0.3684455,
+    "view_to_purchase": 0.01580372,
+    "share_of_revenue": 0.006099822
+   },
+   {
+    "segment": "lg",
+    "views": 731967,
+    "carts": 33323,
+    "purchases": 17051,
+    "view_to_cart": 0.04552528,
+    "cart_to_purchase": 0.3795577,
+    "view_to_purchase": 0.02329477,
+    "share_of_revenue": 0.01707597
+   },
+   {
+    "segment": "respect",
+    "views": 710204,
+    "carts": 11237,
+    "purchases": 5539,
+    "view_to_cart": 0.01582221,
+    "cart_to_purchase": 0.3091572,
+    "view_to_purchase": 0.007799168,
+    "share_of_revenue": 0.001040746
+   },
+   {
+    "segment": "sony",
+    "views": 615140,
+    "carts": 24525,
+    "purchases": 12859,
+    "view_to_cart": 0.03986897,
+    "cart_to_purchase": 0.3905403,
+    "view_to_purchase": 0.02090418,
+    "share_of_revenue": 0.01255223
+   },
+   {
+    "segment": "oppo",
+    "views": 601912,
+    "carts": 31912,
+    "purchases": 19063,
+    "view_to_cart": 0.05301772,
+    "cart_to_purchase": 0.5156994,
+    "view_to_purchase": 0.03167074,
+    "share_of_revenue": 0.01166027
+   },
+   {
+    "segment": "acer",
+    "views": 505314,
+    "carts": 16786,
+    "purchases": 9920,
+    "view_to_cart": 0.03321895,
+    "cart_to_purchase": 0.3986656,
+    "view_to_purchase": 0.01963136,
+    "share_of_revenue": 0.01370311
+   },
+   {
+    "segment": "lenovo",
+    "views": 500539,
+    "carts": 14068,
+    "purchases": 8988,
+    "view_to_cart": 0.0281057,
+    "cart_to_purchase": 0.3770259,
+    "view_to_purchase": 0.01795664,
+    "share_of_revenue": 0.008802064
+   },
+   {
+    "segment": "cordiant",
+    "views": 492625,
+    "carts": 34098,
+    "purchases": 21603,
+    "view_to_cart": 0.06921695,
+    "cart_to_purchase": 0.3419262,
+    "view_to_purchase": 0.04385283,
+    "share_of_revenue": 0.002583457
+   },
+   {
+    "segment": "artel",
+    "views": 432829,
+    "carts": 20687,
+    "purchases": 12321,
+    "view_to_cart": 0.04779486,
+    "cart_to_purchase": 0.3971576,
+    "view_to_purchase": 0.02846621,
+    "share_of_revenue": 0.00529759
+   },
+   {
+    "segment": "hp",
+    "views": 410208,
+    "carts": 9772,
+    "purchases": 6397,
+    "view_to_cart": 0.02382206,
+    "cart_to_purchase": 0.3678878,
+    "view_to_purchase": 0.01559453,
+    "share_of_revenue": 0.005085386
+   },
+   {
+    "segment": "other / unknown",
+    "views": 34833829,
+    "carts": 839212,
+    "purchases": 513174,
+    "view_to_cart": 0.02409187,
+    "cart_to_purchase": 0.3468611,
+    "view_to_purchase": 0.01473206,
+    "share_of_revenue": 0.1706094
+   }
+  ],
+  "new_vs_returning": [
+   {
+    "visitor_type": "first visit",
+    "sessions": 5316649,
+    "s_view": 5315705,
+    "s_view_cart": 378348,
+    "s_purchase": 271202,
+    "revenue": 104588000.0,
+    "view_to_cart": 0.07117551,
+    "conversion": 0.05100995,
+    "conv_ci_low": 0.05082325,
+    "conv_ci_high": 0.05119729
+   },
+   {
+    "visitor_type": "returning visit",
+    "sessions": 13439405,
+    "s_view": 13431760,
+    "s_view_cart": 1658405,
+    "s_purchase": 1019286,
+    "revenue": 400538300.0,
+    "view_to_cart": 0.1234689,
+    "conversion": 0.07584309,
+    "conv_ci_low": 0.07570167,
+    "conv_ci_high": 0.07598475
+   }
+  ],
+  "category_conversion_chi2": 176067.3,
+  "category_conversion_chi2_p": 0.0,
+  "journey_view_to_purchase_overall": 0.02223581
+ },
+ "cohorts": {
+  "visitor_week1_retention": 0.2434897,
+  "visitor_week4_retention": 0.2105666,
+  "buyer_week1_repurchase": 0.1278229,
+  "buyer_week4_repurchase": 0.0897859,
+  "visitor_curve": [
+   {
+    "week_n": 0,
+    "retention": 1.0,
+    "n_cohorts": 9
+   },
+   {
+    "week_n": 1,
+    "retention": 0.2434897,
+    "n_cohorts": 8
+   },
+   {
+    "week_n": 2,
+    "retention": 0.2119041,
+    "n_cohorts": 7
+   },
+   {
+    "week_n": 3,
+    "retention": 0.2011908,
+    "n_cohorts": 6
+   },
+   {
+    "week_n": 4,
+    "retention": 0.2105666,
+    "n_cohorts": 5
+   },
+   {
+    "week_n": 5,
+    "retention": 0.2209939,
+    "n_cohorts": 4
+   },
+   {
+    "week_n": 6,
+    "retention": 0.2247048,
+    "n_cohorts": 3
+   },
+   {
+    "week_n": 7,
+    "retention": 0.2049883,
+    "n_cohorts": 2
+   },
+   {
+    "week_n": 8,
+    "retention": 0.2141149,
+    "n_cohorts": 1
+   }
+  ],
+  "buyer_curve": [
+   {
+    "week_n": 0,
+    "retention": 1.0,
+    "n_cohorts": 9
+   },
+   {
+    "week_n": 1,
+    "retention": 0.1278229,
+    "n_cohorts": 8
+   },
+   {
+    "week_n": 2,
+    "retention": 0.09641048,
+    "n_cohorts": 7
+   },
+   {
+    "week_n": 3,
+    "retention": 0.09390015,
+    "n_cohorts": 6
+   },
+   {
+    "week_n": 4,
+    "retention": 0.0897859,
+    "n_cohorts": 5
+   },
+   {
+    "week_n": 5,
+    "retention": 0.09071356,
+    "n_cohorts": 4
+   },
+   {
+    "week_n": 6,
+    "retention": 0.08701919,
+    "n_cohorts": 3
+   },
+   {
+    "week_n": 7,
+    "retention": 0.07374374,
+    "n_cohorts": 2
+   },
+   {
+    "week_n": 8,
+    "retention": 0.07639118,
+    "n_cohorts": 1
+   }
+  ],
+  "n_weekly_cohorts": 9,
+  "last_week_partial": true
+ },
+ "rfm": {
+  "buyers": 697470,
+  "orders": 1290488,
+  "aov": 391.4227,
+  "repeat_buyer_share": 0.3339212,
+  "repeat_buyer_revenue_share": 0.7032218,
+  "segments": [
+   {
+    "segment": "Champions",
+    "customers": 26804,
+    "revenue": 109183600.0,
+    "avg_recency_days": 4.301895,
+    "avg_orders": 8.279436,
+    "avg_revenue_per_customer": 4073.407,
+    "median_revenue_per_customer": 2018.675,
+    "share_customers": 0.03843033,
+    "share_revenue": 0.2161511
+   },
+   {
+    "segment": "Hibernating",
+    "customers": 255203,
+    "revenue": 95777550.0,
+    "avg_recency_days": 44.5214,
+    "avg_orders": 1.168376,
+    "avg_revenue_per_customer": 375.2995,
+    "median_revenue_per_customer": 195.58,
+    "share_customers": 0.3658982,
+    "share_revenue": 0.1896111
+   },
+   {
+    "segment": "Loyal",
+    "customers": 22513,
+    "revenue": 70861730.0,
+    "avg_recency_days": 17.14498,
+    "avg_orders": 6.444765,
+    "avg_revenue_per_customer": 3147.592,
+    "median_revenue_per_customer": 1683.44,
+    "share_customers": 0.03227809,
+    "share_revenue": 0.1402852
+   },
+   {
+    "segment": "Potential loyalists",
+    "customers": 80617,
+    "revenue": 66767200.0,
+    "avg_recency_days": 9.02662,
+    "avg_orders": 2.300842,
+    "avg_revenue_per_customer": 828.2024,
+    "median_revenue_per_customer": 493.91,
+    "share_customers": 0.1155849,
+    "share_revenue": 0.1321792
+   },
+   {
+    "segment": "About to sleep",
+    "customers": 117751,
+    "revenue": 46772590.0,
+    "avg_recency_days": 21.00949,
+    "avg_orders": 1.223098,
+    "avg_revenue_per_customer": 397.2161,
+    "median_revenue_per_customer": 205.44,
+    "share_customers": 0.1688259,
+    "share_revenue": 0.09259583
+   },
+   {
+    "segment": "Promising",
+    "customers": 90318,
+    "revenue": 33257640.0,
+    "avg_recency_days": 13.64903,
+    "avg_orders": 1.0,
+    "avg_revenue_per_customer": 368.2283,
+    "median_revenue_per_customer": 202.58,
+    "share_customers": 0.1294937,
+    "share_revenue": 0.06584025
+   },
+   {
+    "segment": "At risk",
+    "customers": 19801,
+    "revenue": 28782540.0,
+    "avg_recency_days": 40.27004,
+    "avg_orders": 3.478915,
+    "avg_revenue_per_customer": 1453.59,
+    "median_revenue_per_customer": 872.84,
+    "share_customers": 0.02838975,
+    "share_revenue": 0.05698089
+   },
+   {
+    "segment": "New customers",
+    "customers": 70538,
+    "revenue": 21599770.0,
+    "avg_recency_days": 5.170561,
+    "avg_orders": 1.0,
+    "avg_revenue_per_customer": 306.2147,
+    "median_revenue_per_customer": 164.47,
+    "share_customers": 0.1011341,
+    "share_revenue": 0.04276113
+   },
+   {
+    "segment": "Cannot lose them",
+    "customers": 3984,
+    "revenue": 21332500.0,
+    "avg_recency_days": 38.36923,
+    "avg_orders": 9.093624,
+    "avg_revenue_per_customer": 5354.544,
+    "median_revenue_per_customer": 3110.0,
+    "share_customers": 0.005712074,
+    "share_revenue": 0.04223202
+   },
+   {
+    "segment": "Need attention",
+    "customers": 9941,
+    "revenue": 10791170.0,
+    "avg_recency_days": 20.95594,
+    "avg_orders": 3.0,
+    "avg_revenue_per_customer": 1085.522,
+    "median_revenue_per_customer": 668.45,
+    "share_customers": 0.01425294,
+    "share_revenue": 0.02136331
+   }
+  ]
+ },
+ "pareto": [
+  {
+   "entity": "brand",
+   "n_entities": 2714,
+   "revenue": 485560900.0,
+   "top1pct_share": 0.9006783,
+   "top10pct_share": 0.9815714,
+   "top20pct_share": 0.9928725,
+   "share_entities_for_80pct_revenue": 0.002579219,
+   "gini": 0.9849596
+  },
+  {
+   "entity": "customer",
+   "n_entities": 697470,
+   "revenue": 505126300.0,
+   "top1pct_share": 0.2095553,
+   "top10pct_share": 0.565413,
+   "top20pct_share": 0.7210117,
+   "share_entities_for_80pct_revenue": 0.2811734,
+   "gini": 0.6862945
+  },
+  {
+   "entity": "product",
+   "n_entities": 68076,
+   "revenue": 505126300.0,
+   "top1pct_share": 0.8005851,
+   "top10pct_share": 0.9440074,
+   "top20pct_share": 0.9711234,
+   "share_entities_for_80pct_revenue": 0.009944768,
+   "gini": 0.9582631
+  }
+ ],
+ "time": {
+  "peak_traffic_hour_utc": 16,
+  "peak_conversion_hour_utc": 9,
+  "conversion_at_peak_conversion_hour": 0.08644752,
+  "conversion_at_peak_traffic_hour": 0.05474324,
+  "share_purchases_in_top4_hours": 0.2892825,
+  "top4_hours": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "best_weekday_by_conversion": "Sun",
+  "worst_weekday_by_conversion": "Fri",
+  "best_revenue_day": "2019-11-17",
+  "best_day_revenue_vs_median": 8.06755,
+  "days": 61
+ },
+ "cart_abandonment": {
+  "abandoned_sessions": 1163919.0,
+  "abandoned_items": 1408798.0,
+  "abandoned_value": 416038800.0,
+  "share_items_bought_later": 0.0807504,
+  "value_bought_later": 36353910.0
+ },
+ "recommendations": [
+  {
+   "id": "R1",
+   "title": "Recover abandoned carts (reminder e-mail / push within 24h)",
+   "finding": "57.2% of sessions that add to cart end without a purchase; 8.1% of those items are bought later anyway, leaving 379,684,871 in cart value that never converts.",
+   "assumption": "a reminder recovers 10% of the carts that are otherwise lost",
+   "impact_conversion_pct": 0.08290911,
+   "impact_revenue_pct": 0.07516632
+  },
+  {
+   "id": "R2",
+   "title": "Fix product pages in under-converting categories (apparel, furniture, construction)",
+   "finding": "4 of 8 large categories convert below the category median (1.53% of viewed products purchased); conversion differences are significant (chi-square p=0.0e+00).",
+   "assumption": "better content/pricing closes half the gap to the category median",
+   "impact_purchases_pct": 0.01937272,
+   "extra_purchases": 24280.74,
+   "impact_revenue_pct": 0.006948024
+  },
+  {
+   "id": "R3",
+   "title": "Reduce risk on high-ticket items (instalments, reviews, delivery promises)",
+   "finding": "products priced 500+ carry 54.9% of revenue but convert at 2.19% vs 1.88% for items under 100.",
+   "assumption": "a 5% relative lift in view\u2192purchase for 500+ products (sensitivity, not a forecast)",
+   "impact_revenue_pct": 0.02746748
+  },
+  {
+   "id": "R4",
+   "title": "Win the second order (post-purchase journey for one-time buyers)",
+   "finding": "only 33.4% of buyers ordered more than once in the window; week-1 repurchase in buyer cohorts is 12.8%.",
+   "assumption": "+1 percentage point of one-time buyers place one more order at the average order value",
+   "impact_revenue_pct": 0.003599956
+  },
+  {
+   "id": "R5",
+   "title": "Protect the revenue head (stock alerts and price monitoring on top SKUs)",
+   "finding": "the top 1% of products (681 SKUs) earn 80.1% of revenue (Gini 0.96); peak purchase hours 07, 08, 09, 10 UTC hold 28.9% of purchases.",
+   "assumption": "a stock-out on a top-1% SKU during one peak day loses that day's revenue for that SKU",
+   "impact_revenue_pct": null
+  }
+ ],
+ "ab_test": {
+  "n_total": 90189,
+  "n_A_gate30": 44700,
+  "n_B_gate40": 45489,
+  "missing_values": 0,
+  "srm": {
+   "chi2": 6.902405,
+   "p": 0.008607988,
+   "share_B": 0.5043741,
+   "status": "WATCH"
+  },
+  "gamerounds": {
+   "max": 49854,
+   "p999": 1073.624,
+   "top5": [
+    49854,
+    2961,
+    2640,
+    2438,
+    2294
+   ],
+   "zero_rounds_share": 0.04428478
+  },
+  "power": [
+   {
+    "metric": "retention_1",
+    "baseline": 0.4481879,
+    "n_per_arm": 44700,
+    "mde_abs": 0.00931946,
+    "mde_rel": 0.02079364,
+    "n_needed_for_1pct_rel_lift": 193449,
+    "n_needed_for_2pct_rel_lift": 48404,
+    "n_needed_for_5pct_rel_lift": 7763
+   },
+   {
+    "metric": "retention_7",
+    "baseline": 0.1902013,
+    "n_per_arm": 44700,
+    "mde_abs": 0.007354623,
+    "mde_rel": 0.03866756,
+    "n_needed_for_1pct_rel_lift": 670898,
+    "n_needed_for_2pct_rel_lift": 168360,
+    "n_needed_for_5pct_rel_lift": 27241
+   }
+  ],
+  "frequentist": {
+   "retention_1": {
+    "p_A": 0.4481879,
+    "p_B": 0.4422827,
+    "diff": -0.00590517,
+    "ci_low": -0.01239244,
+    "ci_high": 0.0005820999,
+    "rel_lift": -0.01317566,
+    "rel_ci_low": -0.02744986,
+    "rel_ci_high": 0.001308048,
+    "z": -1.784086,
+    "p_value": 0.07440966
+   },
+   "retention_7": {
+    "p_A": 0.1902013,
+    "p_B": 0.182,
+    "diff": -0.008201298,
+    "ci_low": -0.01328155,
+    "ci_high": -0.003121044,
+    "rel_lift": -0.04311903,
+    "rel_ci_low": -0.06889115,
+    "rel_ci_high": -0.01663357,
+    "z": -3.164359,
+    "p_value": 0.00155425
+   },
+   "gamerounds": {
+    "mean_A": 51.03091,
+    "mean_B": 50.93526,
+    "diff": -0.09564445,
+    "ci_low": -1.37351,
+    "ci_high": 1.182221,
+    "median_A": 17.0,
+    "median_B": 16.0,
+    "p_value": 0.8833711,
+    "mann_whitney_p": 0.05020881,
+    "note": "means winsorised at the 99.9th percentile (1074 rounds)"
+   }
+  },
+  "bootstrap": {
+   "retention_1": {
+    "ci_low": -0.01237976,
+    "ci_high": 0.0005590536,
+    "share_below_zero": 0.9619
+   },
+   "retention_7": {
+    "ci_low": -0.01318732,
+    "ci_high": -0.003130622,
+    "share_below_zero": 0.9987
+   },
+   "gamerounds": {
+    "ci_low": -1.368449,
+    "ci_high": 1.160088
+   },
+   "n_boot": 10000
+  },
+  "bayesian": {
+   "retention_1": {
+    "prob_B_better": 0.03722,
+    "expected_loss_choose_B": 0.005960904,
+    "expected_loss_choose_A": 4.952376e-05,
+    "diff_cri_low": -0.01240118,
+    "diff_cri_high": 0.0005763067,
+    "rel_lift_cri_low": -0.02747127,
+    "rel_lift_cri_high": 0.001295114
+   },
+   "retention_7": {
+    "prob_B_better": 0.00082,
+    "expected_loss_choose_B": 0.008201822,
+    "expected_loss_choose_A": 5.802705e-07,
+    "diff_cri_low": -0.01327703,
+    "diff_cri_high": -0.003128673,
+    "rel_lift_cri_low": -0.06885287,
+    "rel_lift_cri_high": -0.01666438
+   },
+   "prior": "Beta(1,1)",
+   "threshold_of_caring": 0.001,
+   "draws": 400000
+  },
+  "multiple_testing": [
+   {
+    "metric": "retention_7 (primary)",
+    "p_raw": 0.00155425,
+    "p_holm": 0.00466275,
+    "significant_holm": true
+   },
+   {
+    "metric": "retention_1 (guardrail)",
+    "p_raw": 0.07440966,
+    "p_holm": 0.1488193,
+    "significant_holm": false
+   },
+   {
+    "metric": "gamerounds (secondary)",
+    "p_raw": 0.8833711,
+    "p_holm": 0.8833711,
+    "significant_holm": false
+   }
+  ],
+  "guardrail": {
+   "metric": "retention_1",
+   "margin": -0.01,
+   "ci_low": -0.01239244,
+   "non_inferior": false
+  },
+  "segments": {
+   "reached30_share_A": 0.3726174,
+   "reached30_share_B": 0.3652092,
+   "reached30_balance_p": 0.0215327,
+   "table": [
+    {
+     "segment": "all players",
+     "metric": "retention_1",
+     "n_A": 44700,
+     "n_B": 45489,
+     "p_A": 0.4481879,
+     "p_B": 0.4422827,
+     "diff": -0.00590517,
+     "ci_low": -0.01239244,
+     "ci_high": 0.0005820999,
+     "rel_lift": -0.01317566,
+     "rel_ci_low": -0.02744986,
+     "rel_ci_high": 0.001308048,
+     "z": -1.784086,
+     "p_value": 0.07440966
+    },
+    {
+     "segment": "all players",
+     "metric": "retention_7",
+     "n_A": 44700,
+     "n_B": 45489,
+     "p_A": 0.1902013,
+     "p_B": 0.182,
+     "diff": -0.008201298,
+     "ci_low": -0.01328155,
+     "ci_high": -0.003121044,
+     "rel_lift": -0.04311903,
+     "rel_ci_low": -0.06889115,
+     "rel_ci_high": -0.01663357,
+     "z": -3.164359,
+     "p_value": 0.00155425
+    },
+    {
+     "segment": "<30 rounds (placebo)",
+     "metric": "retention_1",
+     "n_A": 28044,
+     "n_B": 28876,
+     "p_A": 0.2386607,
+     "p_B": 0.2354204,
+     "diff": -0.003240258,
+     "ci_low": -0.01022847,
+     "ci_high": 0.003747951,
+     "rel_lift": -0.01357684,
+     "rel_ci_low": -0.04223141,
+     "rel_ci_high": 0.01593502,
+     "z": -0.9088423,
+     "p_value": 0.3634334
+    },
+    {
+     "segment": "<30 rounds (placebo)",
+     "metric": "retention_7",
+     "n_A": 28044,
+     "n_B": 28876,
+     "p_A": 0.04257595,
+     "p_B": 0.039306,
+     "diff": -0.003269954,
+     "ci_low": -0.006526823,
+     "ci_high": -1.308466e-05,
+     "rel_lift": -0.07680284,
+     "rel_ci_low": -0.1474175,
+     "rel_ci_high": -0.0003395738,
+     "z": -1.968871,
+     "p_value": 0.04896788
+    },
+    {
+     "segment": "30+ rounds (exposed)",
+     "metric": "retention_1",
+     "n_A": 16656,
+     "n_B": 16613,
+     "p_A": 0.8009726,
+     "p_B": 0.8018419,
+     "diff": 0.0008693085,
+     "ci_low": -0.00770435,
+     "ci_high": 0.009442967,
+     "rel_lift": 0.001085316,
+     "rel_ci_low": -0.00956747,
+     "rel_ci_high": 0.01185268,
+     "z": 0.198726,
+     "p_value": 0.8424771
+    },
+    {
+     "segment": "30+ rounds (exposed)",
+     "metric": "retention_7",
+     "n_A": 16656,
+     "n_B": 16613,
+     "p_A": 0.4387608,
+     "p_B": 0.4300247,
+     "diff": -0.008736127,
+     "ci_low": -0.01938834,
+     "ci_high": 0.001916085,
+     "rel_lift": -0.01991091,
+     "rel_ci_low": -0.04365576,
+     "rel_ci_high": 0.004423491,
+     "z": -1.607345,
+     "p_value": 0.1079787
+    }
+   ]
+  },
+  "day1_vs_day7": {
+   "rel_lift_day1": -0.01317566,
+   "rel_lift_day7": -0.04311903,
+   "abs_diff_day1": -0.00590517,
+   "abs_diff_day7": -0.008201298
+  },
+  "decision": "DON'T SHIP gate_40. 7-day retention falls by 0.82 pp (95% CI -1.33 to -0.31 pp, Holm p=0.0047); P(gate_40 better) = 0.001. Keep the gate at level 30. Caveat: the arms are slightly unbalanced (SRM p=0.0086); below the strict alert threshold, but worth checking the assignment logs before acting."
+ },
+ "peeking": {
+  "baseline": 0.1902013,
+  "n_max_per_arm": 20000,
+  "n_sims": 10000,
+  "fpr_by_looks": [
+   {
+    "looks": 1,
+    "fpr_naive": 0.0476,
+    "fpr_pocock": 0.0477,
+    "fpr_obrien_fleming": 0.0477,
+    "pocock_z": 1.95907,
+    "obf_final_z": 1.95907
+   },
+   {
+    "looks": 2,
+    "fpr_naive": 0.0832,
+    "fpr_pocock": 0.051,
+    "fpr_obrien_fleming": 0.0509,
+    "pocock_z": 2.178118,
+    "obf_final_z": 1.978287
+   },
+   {
+    "looks": 3,
+    "fpr_naive": 0.1049,
+    "fpr_pocock": 0.0473,
+    "fpr_obrien_fleming": 0.0479,
+    "pocock_z": 2.296307,
+    "obf_final_z": 2.007482
+   },
+   {
+    "looks": 5,
+    "fpr_naive": 0.139,
+    "fpr_pocock": 0.0492,
+    "fpr_obrien_fleming": 0.0498,
+    "pocock_z": 2.417528,
+    "obf_final_z": 2.038656
+   },
+   {
+    "looks": 10,
+    "fpr_naive": 0.1919,
+    "fpr_pocock": 0.0505,
+    "fpr_obrien_fleming": 0.0479,
+    "pocock_z": 2.553263,
+    "obf_final_z": 2.094558
+   },
+   {
+    "looks": 20,
+    "fpr_naive": 0.2395,
+    "fpr_pocock": 0.0463,
+    "fpr_obrien_fleming": 0.0487,
+    "pocock_z": 2.668817,
+    "obf_final_z": 2.129039
+   },
+   {
+    "looks": 50,
+    "fpr_naive": 0.3235,
+    "fpr_pocock": 0.0462,
+    "fpr_obrien_fleming": 0.0488,
+    "pocock_z": 2.791092,
+    "obf_final_z": 2.158083
+   },
+   {
+    "looks": 100,
+    "fpr_naive": 0.3783,
+    "fpr_pocock": 0.0531,
+    "fpr_obrien_fleming": 0.0523,
+    "pocock_z": 2.873682,
+    "obf_final_z": 2.178373
+   }
+  ],
+  "power_10_looks_plus1pp": {
+   "fixed_horizon": {
+    "power": 0.7158,
+    "avg_n_per_arm_at_stop": 20000.0
+   },
+   "naive_peeking": {
+    "power": 0.8039,
+    "avg_n_per_arm_at_stop": 11094.4
+   },
+   "pocock": {
+    "power": 0.5807,
+    "avg_n_per_arm_at_stop": 14843.4
+   },
+   "obrien_fleming": {
+    "power": 0.7005,
+    "avg_n_per_arm_at_stop": 16199.2
+   }
+  }
+ },
+ "cuped": {
+  "simulation": [
+   {
+    "rho": 0.0,
+    "mean_naive": 0.04978708,
+    "mean_cuped": 0.04977744,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.9992598,
+    "var_ratio_theory": 1.0
+   },
+   {
+    "rho": 0.2,
+    "mean_naive": 0.0501131,
+    "mean_cuped": 0.04992644,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.9563258,
+    "var_ratio_theory": 0.96
+   },
+   {
+    "rho": 0.4,
+    "mean_naive": 0.0506606,
+    "mean_cuped": 0.05088862,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.8583024,
+    "var_ratio_theory": 0.84
+   },
+   {
+    "rho": 0.6,
+    "mean_naive": 0.04993798,
+    "mean_cuped": 0.04954776,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.6484768,
+    "var_ratio_theory": 0.64
+   },
+   {
+    "rho": 0.8,
+    "mean_naive": 0.05087157,
+    "mean_cuped": 0.0502653,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.3567886,
+    "var_ratio_theory": 0.36
+   },
+   {
+    "rho": 0.9,
+    "mean_naive": 0.04891413,
+    "mean_cuped": 0.04976561,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.1916794,
+    "var_ratio_theory": 0.19
+   }
+  ],
+  "real_data_aa": {
+   "users": 3696117,
+   "share_with_pre_activity": 0.3792429,
+   "single_covariate_pre_revenue": {
+    "theta": 0.4644158,
+    "rho": 0.345387,
+    "var_reduction_theory": 0.1192922,
+    "var_reduction_aa": 0.1425434,
+    "sd_naive": 0.3861705,
+    "sd_cuped": 0.3575899,
+    "mean_naive": -0.01483599,
+    "mean_cuped": -0.02248633,
+    "sample_size_saving": 0.1192922
+   },
+   "multi_covariate_pre_behaviour": {
+    "theta": 1.0,
+    "rho": 0.3491877,
+    "var_reduction_theory": 0.121932,
+    "var_reduction_aa": 0.132402,
+    "sd_naive": 0.3978118,
+    "sd_cuped": 0.3705416,
+    "mean_naive": 0.008328429,
+    "mean_cuped": 0.01185601,
+    "sample_size_saving": 0.121932
+   }
+  },
+  "n_aa_splits": 500,
+  "winsorised_at": "p99.9",
+  "pre_period": "< 2019-11-01",
+  "post_period": ">= 2019-11-01"
+ },
+ "timings_seconds": {
+  "locate_data": 1.6,
+  "sql:01_load_raw_events": 148.0,
+  "sql:02_data_quality": 13.3,
+  "sql:03a_create_events_table": 0.0,
+  "sql:03b_dedupe_and_sessionise": 208.1,
+  "sql:04_heavy_users": 2.4,
+  "sql:05_build_sessions": 18.8,
+  "sql:06_session_validation": 8.3,
+  "sql:07_funnel_sessions": 0.6,
+  "sql:08_funnel_users": 1.5,
+  "sql:09_build_user_products": 40.9,
+  "sql:10_funnel_by_dimension": 4.8,
+  "sql:11_funnel_new_vs_returning": 0.7,
+  "sql:12_cohort_retention": 4.9,
+  "sql:13_rfm_scores": 2.5,
+  "sql:14_rfm_segments": 0.0,
+  "sql:15_pareto_build": 4.5,
+  "sql:16_pareto_summary": 0.1,
+  "sql:17_pareto_curve": 0.1,
+  "sql:18_time_patterns": 4.1,
+  "sql:19_daily_trend": 5.4,
+  "sql:20_cart_abandonment": 2.5,
+  "bootstrap_rounds": 9.6,
+  "peeking_sim": 1.4,
+  "sql:21_cuped_user_table": 6.7,
+  "cuped": 155.2,
+  "total_seconds": 649.2
+ }
+}

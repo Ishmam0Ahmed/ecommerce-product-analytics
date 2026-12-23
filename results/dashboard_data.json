@@ -1,0 +1,4848 @@
+{
+ "meta": {
+  "fast_mode": false,
+  "user_sample_pct": 100,
+  "session_gap_min": 30,
+  "timezone": "UTC",
+  "duckdb": "1.4.4",
+  "cpus": 4,
+  "ram_gb": 32.2,
+  "ecom_dataset": "mkechinov/ecommerce-behavior-data-from-multi-category-store",
+  "ab_dataset": "yufengsui/mobile-games-ab-testing",
+  "run_started_utc": "2026-12-23 06:18"
+ },
+ "kpis": {
+  "events": 109820004,
+  "users": 5316649,
+  "sessions": 18756054,
+  "purchase_events": 1659703,
+  "revenue": 505126300.0,
+  "session_conversion": 0.06880381,
+  "buyers": 697470,
+  "aov": 391.4227,
+  "date_from": "2019-10-01",
+  "date_to": "2019-11-30"
+ },
+ "funnel": [
+  {
+   "stage": "Viewed a product",
+   "sessions": 18747465
+  },
+  {
+   "stage": "Added to cart",
+   "sessions": 2036753
+  },
+  {
+   "stage": "Purchased",
+   "sessions": 875543
+  }
+ ],
+ "funnel_by_category": [
+  {
+   "segment": "unknown",
+   "views": 20093866,
+   "carts": 539053,
+   "purchases": 333656,
+   "view_to_cart": 0.02682674,
+   "cart_to_purchase": 0.3419219,
+   "view_to_purchase": 0.01660487,
+   "v2p_ci_low": 0.01654909,
+   "v2p_ci_high": 0.01666083,
+   "share_of_views": 0.3564881,
+   "share_of_revenue": 0.104531
+  },
+  {
+   "segment": "electronics",
+   "views": 18046299,
+   "carts": 1078181,
+   "purchases": 642167,
+   "view_to_cart": 0.05974527,
+   "cart_to_purchase": 0.4711222,
+   "view_to_purchase": 0.03558442,
+   "v2p_ci_low": 0.03549904,
+   "v2p_ci_high": 0.03566998,
+   "share_of_views": 0.320162,
+   "share_of_revenue": 0.7556433
+  },
+  {
+   "segment": "appliances",
+   "views": 6292983,
+   "carts": 250438,
+   "purchases": 146627,
+   "view_to_cart": 0.03979639,
+   "cart_to_purchase": 0.3856843,
+   "view_to_purchase": 0.02330008,
+   "v2p_ci_low": 0.02318251,
+   "v2p_ci_high": 0.02341823,
+   "share_of_views": 0.1116447,
+   "share_of_revenue": 0.06379028
+  },
+  {
+   "segment": "apparel",
+   "views": 3348677,
+   "carts": 35013,
+   "purchases": 18869,
+   "view_to_cart": 0.01045577,
+   "cart_to_purchase": 0.2843515,
+   "view_to_purchase": 0.005634763,
+   "v2p_ci_low": 0.005555156,
+   "v2p_ci_high": 0.005715504,
+   "share_of_views": 0.05940936,
+   "share_of_revenue": 0.00357527
+  },
+  {
+   "segment": "computers",
+   "views": 3133662,
+   "carts": 84200,
+   "purchases": 48985,
+   "view_to_cart": 0.02686952,
+   "cart_to_purchase": 0.3626603,
+   "view_to_purchase": 0.01563187,
+   "v2p_ci_low": 0.01549512,
+   "v2p_ci_high": 0.01576981,
+   "share_of_views": 0.05559474,
+   "share_of_revenue": 0.05022942
+  },
+  {
+   "segment": "furniture",
+   "views": 1953162,
+   "carts": 26656,
+   "purchases": 16248,
+   "view_to_cart": 0.01364761,
+   "cart_to_purchase": 0.3122749,
+   "view_to_purchase": 0.008318818,
+   "v2p_ci_low": 0.008192403,
+   "v2p_ci_high": 0.008447167,
+   "share_of_views": 0.03465133,
+   "share_of_revenue": 0.008347406
+  },
+  {
+   "segment": "auto",
+   "views": 1128137,
+   "carts": 26444,
+   "purchases": 17582,
+   "view_to_cart": 0.02344042,
+   "cart_to_purchase": 0.3909015,
+   "view_to_purchase": 0.01558499,
+   "v2p_ci_low": 0.01535807,
+   "v2p_ci_high": 0.01581521,
+   "share_of_views": 0.02001444,
+   "share_of_revenue": 0.005244155
+  },
+  {
+   "segment": "construction",
+   "views": 899030,
+   "carts": 24948,
+   "purchases": 13537,
+   "view_to_cart": 0.02774991,
+   "cart_to_purchase": 0.3524932,
+   "view_to_purchase": 0.01505734,
+   "v2p_ci_low": 0.01480767,
+   "v2p_ci_high": 0.01531115,
+   "share_of_views": 0.01594982,
+   "share_of_revenue": 0.003985906
+  },
+  {
+   "segment": "kids",
+   "views": 756924,
+   "carts": 13791,
+   "purchases": 9386,
+   "view_to_cart": 0.01821979,
+   "cart_to_purchase": 0.3460953,
+   "view_to_purchase": 0.01240019,
+   "v2p_ci_low": 0.01215335,
+   "v2p_ci_high": 0.01265198,
+   "share_of_views": 0.0134287,
+   "share_of_revenue": 0.002775353
+  },
+  {
+   "segment": "accessories",
+   "views": 435522,
+   "carts": 5197,
+   "purchases": 3115,
+   "view_to_cart": 0.01193281,
+   "cart_to_purchase": 0.3201847,
+   "view_to_purchase": 0.007152337,
+   "v2p_ci_low": 0.006906377,
+   "v2p_ci_high": 0.00740699,
+   "share_of_views": 0.007726658,
+   "share_of_revenue": 0.0003305845
+  },
+  {
+   "segment": "sport",
+   "views": 234734,
+   "carts": 4019,
+   "purchases": 2191,
+   "view_to_cart": 0.01712151,
+   "cart_to_purchase": 0.3107738,
+   "view_to_purchase": 0.00933397,
+   "v2p_ci_low": 0.008952913,
+   "v2p_ci_high": 0.009731085,
+   "share_of_views": 0.004164449,
+   "share_of_revenue": 0.001421925
+  },
+  {
+   "segment": "country_yard",
+   "views": 17259,
+   "carts": 234,
+   "purchases": 117,
+   "view_to_cart": 0.01355814,
+   "cart_to_purchase": 0.2735043,
+   "view_to_purchase": 0.006779072,
+   "v2p_ci_low": 0.005659864,
+   "v2p_ci_high": 0.00811779,
+   "share_of_views": 0.0003061944,
+   "share_of_revenue": 5.571395e-05
+  },
+  {
+   "segment": "medicine",
+   "views": 15391,
+   "carts": 988,
+   "purchases": 585,
+   "view_to_cart": 0.06419336,
+   "cart_to_purchase": 0.402834,
+   "view_to_purchase": 0.03800923,
+   "v2p_ci_low": 0.03510173,
+   "v2p_ci_high": 0.04114729,
+   "share_of_views": 0.0002730539,
+   "share_of_revenue": 5.927898e-05
+  },
+  {
+   "segment": "stationery",
+   "views": 10509,
+   "carts": 456,
+   "purchases": 282,
+   "view_to_cart": 0.04339138,
+   "cart_to_purchase": 0.3530702,
+   "view_to_purchase": 0.02683414,
+   "v2p_ci_low": 0.02391315,
+   "v2p_ci_high": 0.03010093,
+   "share_of_views": 0.0001864417,
+   "share_of_revenue": 1.037337e-05
+  }
+ ],
+ "funnel_by_price_band": [
+  {
+   "segment": "0-10",
+   "views": 1599994,
+   "carts": 43425,
+   "purchases": 22445,
+   "view_to_cart": 0.02714073,
+   "cart_to_purchase": 0.2586528,
+   "view_to_purchase": 0.01402818,
+   "share_of_views": 0.02838572,
+   "share_of_revenue": 0.000338531
+  },
+  {
+   "segment": "10-50",
+   "views": 9743609,
+   "carts": 331865,
+   "purchases": 201904,
+   "view_to_cart": 0.03405976,
+   "cart_to_purchase": 0.3552017,
+   "view_to_purchase": 0.02072169,
+   "share_of_views": 0.1728628,
+   "share_of_revenue": 0.01581188
+  },
+  {
+   "segment": "50-100",
+   "views": 9628098,
+   "carts": 271918,
+   "purchases": 170530,
+   "view_to_cart": 0.02824213,
+   "cart_to_purchase": 0.3725903,
+   "view_to_purchase": 0.0177117,
+   "share_of_views": 0.1708135,
+   "share_of_revenue": 0.02996383
+  },
+  {
+   "segment": "100-250",
+   "views": 16111619,
+   "carts": 702674,
+   "purchases": 427774,
+   "view_to_cart": 0.04361287,
+   "cart_to_purchase": 0.4534734,
+   "view_to_purchase": 0.02655065,
+   "share_of_views": 0.2858385,
+   "share_of_revenue": 0.1926465
+  },
+  {
+   "segment": "250-500",
+   "views": 9972833,
+   "carts": 383913,
+   "purchases": 226465,
+   "view_to_cart": 0.03849588,
+   "cart_to_purchase": 0.4242706,
+   "view_to_purchase": 0.02270819,
+   "share_of_views": 0.1769295,
+   "share_of_revenue": 0.2118896
+  },
+  {
+   "segment": "500-1000",
+   "views": 6189830,
+   "carts": 248055,
+   "purchases": 141910,
+   "view_to_cart": 0.04007461,
+   "cart_to_purchase": 0.4292274,
+   "view_to_purchase": 0.02292632,
+   "share_of_views": 0.1098147,
+   "share_of_revenue": 0.3055606
+  },
+  {
+   "segment": "1000+",
+   "views": 3120172,
+   "carts": 107768,
+   "purchases": 62319,
+   "view_to_cart": 0.03453912,
+   "cart_to_purchase": 0.4332548,
+   "view_to_purchase": 0.01997294,
+   "share_of_views": 0.05535542,
+   "share_of_revenue": 0.243789
+  }
+ ],
+ "funnel_by_brand": [
+  {
+   "segment": "samsung",
+   "views": 5845525,
+   "carts": 437252,
+   "purchases": 263826,
+   "view_to_cart": 0.07480115,
+   "cart_to_purchase": 0.499968,
+   "view_to_purchase": 0.04513299,
+   "share_of_revenue": 0.2002249
+  },
+  {
+   "segment": "apple",
+   "views": 4601143,
+   "carts": 338849,
+   "purchases": 201392,
+   "view_to_cart": 0.07364453,
+   "cart_to_purchase": 0.4714106,
+   "view_to_purchase": 0.04376999,
+   "share_of_revenue": 0.4725273
+  },
+  {
+   "segment": "xiaomi",
+   "views": 3075892,
+   "carts": 172406,
+   "purchases": 92369,
+   "view_to_cart": 0.05605073,
+   "cart_to_purchase": 0.411227,
+   "view_to_purchase": 0.03002999,
+   "share_of_revenue": 0.04044855
+  },
+  {
+   "segment": "huawei",
+   "views": 1149933,
+   "carts": 58627,
+   "purchases": 35377,
+   "view_to_cart": 0.05098297,
+   "cart_to_purchase": 0.491463,
+   "view_to_purchase": 0.0307644,
+   "share_of_revenue": 0.01912552
+  },
+  {
+   "segment": "lucente",
+   "views": 1125660,
+   "carts": 25314,
+   "purchases": 21877,
+   "view_to_cart": 0.02248814,
+   "cart_to_purchase": 0.4109189,
+   "view_to_purchase": 0.01943482,
+   "share_of_revenue": 0.01316364
+  },
+  {
+   "segment": "bosch",
+   "views": 733435,
+   "carts": 21550,
+   "purchases": 11591,
+   "view_to_cart": 0.02938229,
+   "cart_to_purchase": 0.3684455,
+   "view_to_purchase": 0.01580372,
+   "share_of_revenue": 0.006099822
+  },
+  {
+   "segment": "lg",
+   "views": 731967,
+   "carts": 33323,
+   "purchases": 17051,
+   "view_to_cart": 0.04552528,
+   "cart_to_purchase": 0.3795577,
+   "view_to_purchase": 0.02329477,
+   "share_of_revenue": 0.01707597
+  },
+  {
+   "segment": "respect",
+   "views": 710204,
+   "carts": 11237,
+   "purchases": 5539,
+   "view_to_cart": 0.01582221,
+   "cart_to_purchase": 0.3091572,
+   "view_to_purchase": 0.007799168,
+   "share_of_revenue": 0.001040746
+  },
+  {
+   "segment": "sony",
+   "views": 615140,
+   "carts": 24525,
+   "purchases": 12859,
+   "view_to_cart": 0.03986897,
+   "cart_to_purchase": 0.3905403,
+   "view_to_purchase": 0.02090418,
+   "share_of_revenue": 0.01255223
+  },
+  {
+   "segment": "oppo",
+   "views": 601912,
+   "carts": 31912,
+   "purchases": 19063,
+   "view_to_cart": 0.05301772,
+   "cart_to_purchase": 0.5156994,
+   "view_to_purchase": 0.03167074,
+   "share_of_revenue": 0.01166027
+  },
+  {
+   "segment": "acer",
+   "views": 505314,
+   "carts": 16786,
+   "purchases": 9920,
+   "view_to_cart": 0.03321895,
+   "cart_to_purchase": 0.3986656,
+   "view_to_purchase": 0.01963136,
+   "share_of_revenue": 0.01370311
+  },
+  {
+   "segment": "lenovo",
+   "views": 500539,
+   "carts": 14068,
+   "purchases": 8988,
+   "view_to_cart": 0.0281057,
+   "cart_to_purchase": 0.3770259,
+   "view_to_purchase": 0.01795664,
+   "share_of_revenue": 0.008802064
+  },
+  {
+   "segment": "cordiant",
+   "views": 492625,
+   "carts": 34098,
+   "purchases": 21603,
+   "view_to_cart": 0.06921695,
+   "cart_to_purchase": 0.3419262,
+   "view_to_purchase": 0.04385283,
+   "share_of_revenue": 0.002583457
+  },
+  {
+   "segment": "artel",
+   "views": 432829,
+   "carts": 20687,
+   "purchases": 12321,
+   "view_to_cart": 0.04779486,
+   "cart_to_purchase": 0.3971576,
+   "view_to_purchase": 0.02846621,
+   "share_of_revenue": 0.00529759
+  },
+  {
+   "segment": "hp",
+   "views": 410208,
+   "carts": 9772,
+   "purchases": 6397,
+   "view_to_cart": 0.02382206,
+   "cart_to_purchase": 0.3678878,
+   "view_to_purchase": 0.01559453,
+   "share_of_revenue": 0.005085386
+  },
+  {
+   "segment": "other / unknown",
+   "views": 34833829,
+   "carts": 839212,
+   "purchases": 513174,
+   "view_to_cart": 0.02409187,
+   "cart_to_purchase": 0.3468611,
+   "view_to_purchase": 0.01473206,
+   "share_of_revenue": 0.1706094
+  }
+ ],
+ "new_vs_returning": [
+  {
+   "visitor_type": "first visit",
+   "sessions": 5316649,
+   "s_view": 5315705,
+   "s_view_cart": 378348,
+   "s_purchase": 271202,
+   "revenue": 104588000.0,
+   "view_to_cart": 0.07117551,
+   "conversion": 0.05100995,
+   "conv_ci_low": 0.05082325,
+   "conv_ci_high": 0.05119729
+  },
+  {
+   "visitor_type": "returning visit",
+   "sessions": 13439405,
+   "s_view": 13431760,
+   "s_view_cart": 1658405,
+   "s_purchase": 1019286,
+   "revenue": 400538300.0,
+   "view_to_cart": 0.1234689,
+   "conversion": 0.07584309,
+   "conv_ci_low": 0.07570167,
+   "conv_ci_high": 0.07598475
+  }
+ ],
+ "cohorts": {
+  "visitors": {
+   "weeks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cohorts": [
+    "2019-09-30",
+    "2019-10-07",
+    "2019-10-14",
+    "2019-10-21",
+    "2019-10-28",
+    "2019-11-04",
+    "2019-11-11",
+    "2019-11-18",
+    "2019-11-25"
+   ],
+   "sizes": [
+    851711,
+    754122,
+    617693,
+    548026,
+    462855,
+    568899,
+    585552,
+    551383,
+    376408
+   ],
+   "retention": [
+    [
+     1.0,
+     0.3565,
+     0.32099,
+     0.27795,
+     0.26516,
+     0.29427,
+     0.32002,
+     0.24024,
+     0.21411
+    ],
+    [
+     1.0,
+     0.27155,
+     0.22102,
+     0.2039,
+     0.23614,
+     0.25975,
+     0.18616,
+     0.16517,
+     null
+    ],
+    [
+     1.0,
+     0.22416,
+     0.18425,
+     0.20892,
+     0.23023,
+     0.16279,
+     0.14033,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.18859,
+     0.18509,
+     0.19221,
+     0.14353,
+     0.11939,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.22007,
+     0.2076,
+     0.1462,
+     0.12157,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.25183,
+     0.15968,
+     0.12768,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.21024,
+     0.14991,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.15314,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  "buyers": {
+   "weeks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cohorts": [
+    "2019-09-30",
+    "2019-10-07",
+    "2019-10-14",
+    "2019-10-21",
+    "2019-10-28",
+    "2019-11-04",
+    "2019-11-11",
+    "2019-11-18",
+    "2019-11-25"
+   ],
+   "sizes": [
+    78674,
+    85245,
+    81004,
+    69837,
+    58851,
+    68252,
+    146154,
+    57783,
+    51670
+   ],
+   "retention": [
+    [
+     1.0,
+     0.20332,
+     0.17482,
+     0.13561,
+     0.11282,
+     0.11333,
+     0.13846,
+     0.08511,
+     0.07639
+    ],
+    [
+     1.0,
+     0.16091,
+     0.1109,
+     0.0891,
+     0.089,
+     0.12123,
+     0.06738,
+     0.06325,
+     null
+    ],
+    [
+     1.0,
+     0.13452,
+     0.0914,
+     0.09014,
+     0.11503,
+     0.06697,
+     0.05773,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.10981,
+     0.08896,
+     0.11255,
+     0.06283,
+     0.05553,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.1225,
+     0.11918,
+     0.06639,
+     0.05737,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.14668,
+     0.07573,
+     0.06092,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.07175,
+     0.05257,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     0.11358,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "rfm_segments": [
+  {
+   "segment": "Champions",
+   "customers": 26804,
+   "revenue": 109183600.0,
+   "avg_recency_days": 4.301895,
+   "avg_orders": 8.279436,
+   "avg_revenue_per_customer": 4073.407,
+   "median_revenue_per_customer": 2018.675,
+   "share_customers": 0.03843033,
+   "share_revenue": 0.2161511
+  },
+  {
+   "segment": "Hibernating",
+   "customers": 255203,
+   "revenue": 95777550.0,
+   "avg_recency_days": 44.5214,
+   "avg_orders": 1.168376,
+   "avg_revenue_per_customer": 375.2995,
+   "median_revenue_per_customer": 195.58,
+   "share_customers": 0.3658982,
+   "share_revenue": 0.1896111
+  },
+  {
+   "segment": "Loyal",
+   "customers": 22513,
+   "revenue": 70861730.0,
+   "avg_recency_days": 17.14498,
+   "avg_orders": 6.444765,
+   "avg_revenue_per_customer": 3147.592,
+   "median_revenue_per_customer": 1683.44,
+   "share_customers": 0.03227809,
+   "share_revenue": 0.1402852
+  },
+  {
+   "segment": "Potential loyalists",
+   "customers": 80617,
+   "revenue": 66767200.0,
+   "avg_recency_days": 9.02662,
+   "avg_orders": 2.300842,
+   "avg_revenue_per_customer": 828.2024,
+   "median_revenue_per_customer": 493.91,
+   "share_customers": 0.1155849,
+   "share_revenue": 0.1321792
+  },
+  {
+   "segment": "About to sleep",
+   "customers": 117751,
+   "revenue": 46772590.0,
+   "avg_recency_days": 21.00949,
+   "avg_orders": 1.223098,
+   "avg_revenue_per_customer": 397.2161,
+   "median_revenue_per_customer": 205.44,
+   "share_customers": 0.1688259,
+   "share_revenue": 0.09259583
+  },
+  {
+   "segment": "Promising",
+   "customers": 90318,
+   "revenue": 33257640.0,
+   "avg_recency_days": 13.64903,
+   "avg_orders": 1.0,
+   "avg_revenue_per_customer": 368.2283,
+   "median_revenue_per_customer": 202.58,
+   "share_customers": 0.1294937,
+   "share_revenue": 0.06584025
+  },
+  {
+   "segment": "At risk",
+   "customers": 19801,
+   "revenue": 28782540.0,
+   "avg_recency_days": 40.27004,
+   "avg_orders": 3.478915,
+   "avg_revenue_per_customer": 1453.59,
+   "median_revenue_per_customer": 872.84,
+   "share_customers": 0.02838975,
+   "share_revenue": 0.05698089
+  },
+  {
+   "segment": "New customers",
+   "customers": 70538,
+   "revenue": 21599770.0,
+   "avg_recency_days": 5.170561,
+   "avg_orders": 1.0,
+   "avg_revenue_per_customer": 306.2147,
+   "median_revenue_per_customer": 164.47,
+   "share_customers": 0.1011341,
+   "share_revenue": 0.04276113
+  },
+  {
+   "segment": "Cannot lose them",
+   "customers": 3984,
+   "revenue": 21332500.0,
+   "avg_recency_days": 38.36923,
+   "avg_orders": 9.093624,
+   "avg_revenue_per_customer": 5354.544,
+   "median_revenue_per_customer": 3110.0,
+   "share_customers": 0.005712074,
+   "share_revenue": 0.04223202
+  },
+  {
+   "segment": "Need attention",
+   "customers": 9941,
+   "revenue": 10791170.0,
+   "avg_recency_days": 20.95594,
+   "avg_orders": 3.0,
+   "avg_revenue_per_customer": 1085.522,
+   "median_revenue_per_customer": 668.45,
+   "share_customers": 0.01425294,
+   "share_revenue": 0.02136331
+  }
+ ],
+ "pareto_curve": [
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 1,
+   "cum_share_of_revenue": 0.8991937
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 2,
+   "cum_share_of_revenue": 0.9292331
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 3,
+   "cum_share_of_revenue": 0.9468409
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 4,
+   "cum_share_of_revenue": 0.9567332
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 5,
+   "cum_share_of_revenue": 0.963498
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 6,
+   "cum_share_of_revenue": 0.9687266
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 7,
+   "cum_share_of_revenue": 0.9729606
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 8,
+   "cum_share_of_revenue": 0.976376
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 9,
+   "cum_share_of_revenue": 0.9791259
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 10,
+   "cum_share_of_revenue": 0.9814908
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 11,
+   "cum_share_of_revenue": 0.9835272
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 12,
+   "cum_share_of_revenue": 0.9852634
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 13,
+   "cum_share_of_revenue": 0.9867016
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 14,
+   "cum_share_of_revenue": 0.9879061
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 15,
+   "cum_share_of_revenue": 0.9890226
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 16,
+   "cum_share_of_revenue": 0.9899769
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 17,
+   "cum_share_of_revenue": 0.9908032
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 18,
+   "cum_share_of_revenue": 0.9915474
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 19,
+   "cum_share_of_revenue": 0.9922319
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 20,
+   "cum_share_of_revenue": 0.9928508
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 21,
+   "cum_share_of_revenue": 0.9934048
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 22,
+   "cum_share_of_revenue": 0.9939191
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 23,
+   "cum_share_of_revenue": 0.9943704
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 24,
+   "cum_share_of_revenue": 0.9947883
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 25,
+   "cum_share_of_revenue": 0.9951671
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 26,
+   "cum_share_of_revenue": 0.9955176
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 27,
+   "cum_share_of_revenue": 0.9958418
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 28,
+   "cum_share_of_revenue": 0.9961395
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 29,
+   "cum_share_of_revenue": 0.9964212
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 30,
+   "cum_share_of_revenue": 0.9966722
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 31,
+   "cum_share_of_revenue": 0.9969085
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 32,
+   "cum_share_of_revenue": 0.9971284
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 33,
+   "cum_share_of_revenue": 0.9973364
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 34,
+   "cum_share_of_revenue": 0.9975275
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 35,
+   "cum_share_of_revenue": 0.9977055
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 36,
+   "cum_share_of_revenue": 0.997874
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 37,
+   "cum_share_of_revenue": 0.998022
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 38,
+   "cum_share_of_revenue": 0.9981589
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 39,
+   "cum_share_of_revenue": 0.9982883
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 40,
+   "cum_share_of_revenue": 0.9984084
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 41,
+   "cum_share_of_revenue": 0.9985197
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 42,
+   "cum_share_of_revenue": 0.9986239
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 43,
+   "cum_share_of_revenue": 0.998725
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 44,
+   "cum_share_of_revenue": 0.9988158
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 45,
+   "cum_share_of_revenue": 0.9989004
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 46,
+   "cum_share_of_revenue": 0.9989786
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 47,
+   "cum_share_of_revenue": 0.9990516
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 48,
+   "cum_share_of_revenue": 0.9991192
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 49,
+   "cum_share_of_revenue": 0.9991823
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 50,
+   "cum_share_of_revenue": 0.9992428
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 51,
+   "cum_share_of_revenue": 0.9992974
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 52,
+   "cum_share_of_revenue": 0.9993485
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 53,
+   "cum_share_of_revenue": 0.9993961
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 54,
+   "cum_share_of_revenue": 0.9994406
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 55,
+   "cum_share_of_revenue": 0.9994829
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 56,
+   "cum_share_of_revenue": 0.9995224
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 57,
+   "cum_share_of_revenue": 0.9995587
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 58,
+   "cum_share_of_revenue": 0.9995934
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 59,
+   "cum_share_of_revenue": 0.9996253
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 60,
+   "cum_share_of_revenue": 0.9996547
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 61,
+   "cum_share_of_revenue": 0.9996818
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 62,
+   "cum_share_of_revenue": 0.9997069
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 63,
+   "cum_share_of_revenue": 0.9997304
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 64,
+   "cum_share_of_revenue": 0.9997522
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 65,
+   "cum_share_of_revenue": 0.9997733
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 66,
+   "cum_share_of_revenue": 0.9997921
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 67,
+   "cum_share_of_revenue": 0.9998092
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 68,
+   "cum_share_of_revenue": 0.9998252
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 69,
+   "cum_share_of_revenue": 0.9998399
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 70,
+   "cum_share_of_revenue": 0.9998537
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 71,
+   "cum_share_of_revenue": 0.9998666
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 72,
+   "cum_share_of_revenue": 0.9998788
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 73,
+   "cum_share_of_revenue": 0.9998899
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 74,
+   "cum_share_of_revenue": 0.9999001
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 75,
+   "cum_share_of_revenue": 0.9999095
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 76,
+   "cum_share_of_revenue": 0.9999183
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 77,
+   "cum_share_of_revenue": 0.9999265
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 78,
+   "cum_share_of_revenue": 0.999934
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 79,
+   "cum_share_of_revenue": 0.9999413
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 80,
+   "cum_share_of_revenue": 0.9999478
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 81,
+   "cum_share_of_revenue": 0.9999538
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 82,
+   "cum_share_of_revenue": 0.9999592
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 83,
+   "cum_share_of_revenue": 0.9999642
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 84,
+   "cum_share_of_revenue": 0.9999687
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 85,
+   "cum_share_of_revenue": 0.9999729
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 86,
+   "cum_share_of_revenue": 0.9999769
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 87,
+   "cum_share_of_revenue": 0.9999805
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 88,
+   "cum_share_of_revenue": 0.9999837
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 89,
+   "cum_share_of_revenue": 0.9999864
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 90,
+   "cum_share_of_revenue": 0.9999888
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 91,
+   "cum_share_of_revenue": 0.999991
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 92,
+   "cum_share_of_revenue": 0.9999929
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 93,
+   "cum_share_of_revenue": 0.9999946
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 94,
+   "cum_share_of_revenue": 0.999996
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 95,
+   "cum_share_of_revenue": 0.9999972
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 96,
+   "cum_share_of_revenue": 0.9999981
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 97,
+   "cum_share_of_revenue": 0.9999988
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 98,
+   "cum_share_of_revenue": 0.9999994
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 99,
+   "cum_share_of_revenue": 0.9999998
+  },
+  {
+   "entity": "brand",
+   "top_pct_of_entities": 100,
+   "cum_share_of_revenue": 1.0
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 1,
+   "cum_share_of_revenue": 0.2095408
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 2,
+   "cum_share_of_revenue": 0.2898922
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 3,
+   "cum_share_of_revenue": 0.3472415
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 4,
+   "cum_share_of_revenue": 0.3928385
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 5,
+   "cum_share_of_revenue": 0.4313558
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 6,
+   "cum_share_of_revenue": 0.4644623
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 7,
+   "cum_share_of_revenue": 0.4934499
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 8,
+   "cum_share_of_revenue": 0.5195936
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 9,
+   "cum_share_of_revenue": 0.5433611
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 10,
+   "cum_share_of_revenue": 0.565413
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 11,
+   "cum_share_of_revenue": 0.585769
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 12,
+   "cum_share_of_revenue": 0.60485
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 13,
+   "cum_share_of_revenue": 0.6227038
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 14,
+   "cum_share_of_revenue": 0.639139
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 15,
+   "cum_share_of_revenue": 0.6544635
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 16,
+   "cum_share_of_revenue": 0.6688428
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 17,
+   "cum_share_of_revenue": 0.6826456
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 18,
+   "cum_share_of_revenue": 0.6959511
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 19,
+   "cum_share_of_revenue": 0.7087418
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 20,
+   "cum_share_of_revenue": 0.7210117
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 21,
+   "cum_share_of_revenue": 0.7325164
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 22,
+   "cum_share_of_revenue": 0.7434012
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 23,
+   "cum_share_of_revenue": 0.7538287
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 24,
+   "cum_share_of_revenue": 0.7638488
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 25,
+   "cum_share_of_revenue": 0.7733885
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 26,
+   "cum_share_of_revenue": 0.7823945
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 27,
+   "cum_share_of_revenue": 0.7909393
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 28,
+   "cum_share_of_revenue": 0.799067
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 29,
+   "cum_share_of_revenue": 0.8068884
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 30,
+   "cum_share_of_revenue": 0.8143618
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 31,
+   "cum_share_of_revenue": 0.8215283
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 32,
+   "cum_share_of_revenue": 0.8284209
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 33,
+   "cum_share_of_revenue": 0.8350854
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 34,
+   "cum_share_of_revenue": 0.841495
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 35,
+   "cum_share_of_revenue": 0.847713
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 36,
+   "cum_share_of_revenue": 0.8536613
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 37,
+   "cum_share_of_revenue": 0.8593471
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 38,
+   "cum_share_of_revenue": 0.8648007
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 39,
+   "cum_share_of_revenue": 0.8700893
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 40,
+   "cum_share_of_revenue": 0.8752213
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 41,
+   "cum_share_of_revenue": 0.8801779
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 42,
+   "cum_share_of_revenue": 0.8849527
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 43,
+   "cum_share_of_revenue": 0.8895425
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 44,
+   "cum_share_of_revenue": 0.8939374
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 45,
+   "cum_share_of_revenue": 0.8981706
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 46,
+   "cum_share_of_revenue": 0.9022539
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 47,
+   "cum_share_of_revenue": 0.9062145
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 48,
+   "cum_share_of_revenue": 0.9100662
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 49,
+   "cum_share_of_revenue": 0.9137801
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 50,
+   "cum_share_of_revenue": 0.9173858
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 51,
+   "cum_share_of_revenue": 0.9209068
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 52,
+   "cum_share_of_revenue": 0.9243513
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 53,
+   "cum_share_of_revenue": 0.9277274
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 54,
+   "cum_share_of_revenue": 0.931023
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 55,
+   "cum_share_of_revenue": 0.9342056
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 56,
+   "cum_share_of_revenue": 0.9372877
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 57,
+   "cum_share_of_revenue": 0.9402278
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 58,
+   "cum_share_of_revenue": 0.9430448
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 59,
+   "cum_share_of_revenue": 0.9457698
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 60,
+   "cum_share_of_revenue": 0.9484171
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 61,
+   "cum_share_of_revenue": 0.9509712
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 62,
+   "cum_share_of_revenue": 0.9534391
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 63,
+   "cum_share_of_revenue": 0.9558316
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 64,
+   "cum_share_of_revenue": 0.9581748
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 65,
+   "cum_share_of_revenue": 0.9604667
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 66,
+   "cum_share_of_revenue": 0.9626844
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 67,
+   "cum_share_of_revenue": 0.9648226
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 68,
+   "cum_share_of_revenue": 0.9668972
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 69,
+   "cum_share_of_revenue": 0.9688714
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 70,
+   "cum_share_of_revenue": 0.9707713
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 71,
+   "cum_share_of_revenue": 0.9726066
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 72,
+   "cum_share_of_revenue": 0.974416
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 73,
+   "cum_share_of_revenue": 0.9761911
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 74,
+   "cum_share_of_revenue": 0.9779364
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 75,
+   "cum_share_of_revenue": 0.9796172
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 76,
+   "cum_share_of_revenue": 0.9812064
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 77,
+   "cum_share_of_revenue": 0.9827102
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 78,
+   "cum_share_of_revenue": 0.9841336
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 79,
+   "cum_share_of_revenue": 0.985484
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 80,
+   "cum_share_of_revenue": 0.9867598
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 81,
+   "cum_share_of_revenue": 0.9879767
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 82,
+   "cum_share_of_revenue": 0.9891266
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 83,
+   "cum_share_of_revenue": 0.990196
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 84,
+   "cum_share_of_revenue": 0.9911902
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 85,
+   "cum_share_of_revenue": 0.9921231
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 86,
+   "cum_share_of_revenue": 0.9929974
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 87,
+   "cum_share_of_revenue": 0.9938129
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 88,
+   "cum_share_of_revenue": 0.9945674
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 89,
+   "cum_share_of_revenue": 0.9952667
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 90,
+   "cum_share_of_revenue": 0.9959208
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 91,
+   "cum_share_of_revenue": 0.9965306
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 92,
+   "cum_share_of_revenue": 0.9971061
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 93,
+   "cum_share_of_revenue": 0.9976473
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 94,
+   "cum_share_of_revenue": 0.9981511
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 95,
+   "cum_share_of_revenue": 0.9986092
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 96,
+   "cum_share_of_revenue": 0.9990234
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 97,
+   "cum_share_of_revenue": 0.9993903
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 98,
+   "cum_share_of_revenue": 0.9996911
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 99,
+   "cum_share_of_revenue": 0.9998961
+  },
+  {
+   "entity": "customer",
+   "top_pct_of_entities": 100,
+   "cum_share_of_revenue": 1.0
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 1,
+   "cum_share_of_revenue": 0.8004657
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 2,
+   "cum_share_of_revenue": 0.8529456
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 3,
+   "cum_share_of_revenue": 0.8791797
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 4,
+   "cum_share_of_revenue": 0.8963657
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 5,
+   "cum_share_of_revenue": 0.9089691
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 6,
+   "cum_share_of_revenue": 0.9188669
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 7,
+   "cum_share_of_revenue": 0.9268614
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 8,
+   "cum_share_of_revenue": 0.9335275
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 9,
+   "cum_share_of_revenue": 0.9391757
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 10,
+   "cum_share_of_revenue": 0.9440008
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 11,
+   "cum_share_of_revenue": 0.9481952
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 12,
+   "cum_share_of_revenue": 0.9519055
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 13,
+   "cum_share_of_revenue": 0.9551981
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 14,
+   "cum_share_of_revenue": 0.9581486
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 15,
+   "cum_share_of_revenue": 0.9608211
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 16,
+   "cum_share_of_revenue": 0.9632548
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 17,
+   "cum_share_of_revenue": 0.9654737
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 18,
+   "cum_share_of_revenue": 0.9675097
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 19,
+   "cum_share_of_revenue": 0.9693862
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 20,
+   "cum_share_of_revenue": 0.9711209
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 21,
+   "cum_share_of_revenue": 0.972726
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 22,
+   "cum_share_of_revenue": 0.9742246
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 23,
+   "cum_share_of_revenue": 0.9756221
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 24,
+   "cum_share_of_revenue": 0.9769325
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 25,
+   "cum_share_of_revenue": 0.9781611
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 26,
+   "cum_share_of_revenue": 0.9793104
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 27,
+   "cum_share_of_revenue": 0.9803932
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 28,
+   "cum_share_of_revenue": 0.9814118
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 29,
+   "cum_share_of_revenue": 0.9823706
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 30,
+   "cum_share_of_revenue": 0.9832757
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 31,
+   "cum_share_of_revenue": 0.9841318
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 32,
+   "cum_share_of_revenue": 0.9849405
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 33,
+   "cum_share_of_revenue": 0.9857026
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 34,
+   "cum_share_of_revenue": 0.9864215
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 35,
+   "cum_share_of_revenue": 0.9871047
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 36,
+   "cum_share_of_revenue": 0.9877543
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 37,
+   "cum_share_of_revenue": 0.9883716
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 38,
+   "cum_share_of_revenue": 0.9889559
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 39,
+   "cum_share_of_revenue": 0.9895121
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 40,
+   "cum_share_of_revenue": 0.9900425
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 41,
+   "cum_share_of_revenue": 0.9905489
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 42,
+   "cum_share_of_revenue": 0.991031
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 43,
+   "cum_share_of_revenue": 0.9914916
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 44,
+   "cum_share_of_revenue": 0.9919303
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 45,
+   "cum_share_of_revenue": 0.9923484
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 46,
+   "cum_share_of_revenue": 0.992749
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 47,
+   "cum_share_of_revenue": 0.9931317
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 48,
+   "cum_share_of_revenue": 0.9934967
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 49,
+   "cum_share_of_revenue": 0.993845
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 50,
+   "cum_share_of_revenue": 0.9941784
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 51,
+   "cum_share_of_revenue": 0.9944956
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 52,
+   "cum_share_of_revenue": 0.9947979
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 53,
+   "cum_share_of_revenue": 0.9950862
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 54,
+   "cum_share_of_revenue": 0.9953622
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 55,
+   "cum_share_of_revenue": 0.9956256
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 56,
+   "cum_share_of_revenue": 0.9958769
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 57,
+   "cum_share_of_revenue": 0.9961175
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 58,
+   "cum_share_of_revenue": 0.9963476
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 59,
+   "cum_share_of_revenue": 0.9965671
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 60,
+   "cum_share_of_revenue": 0.9967763
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 61,
+   "cum_share_of_revenue": 0.9969761
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 62,
+   "cum_share_of_revenue": 0.9971666
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 63,
+   "cum_share_of_revenue": 0.9973475
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 64,
+   "cum_share_of_revenue": 0.9975196
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 65,
+   "cum_share_of_revenue": 0.9976834
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 66,
+   "cum_share_of_revenue": 0.9978393
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 67,
+   "cum_share_of_revenue": 0.9979871
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 68,
+   "cum_share_of_revenue": 0.9981275
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 69,
+   "cum_share_of_revenue": 0.998262
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 70,
+   "cum_share_of_revenue": 0.9983899
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 71,
+   "cum_share_of_revenue": 0.9985117
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 72,
+   "cum_share_of_revenue": 0.998628
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 73,
+   "cum_share_of_revenue": 0.9987382
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 74,
+   "cum_share_of_revenue": 0.9988426
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 75,
+   "cum_share_of_revenue": 0.9989415
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 76,
+   "cum_share_of_revenue": 0.9990351
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 77,
+   "cum_share_of_revenue": 0.9991234
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 78,
+   "cum_share_of_revenue": 0.9992067
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 79,
+   "cum_share_of_revenue": 0.9992848
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 80,
+   "cum_share_of_revenue": 0.9993577
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 81,
+   "cum_share_of_revenue": 0.999426
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 82,
+   "cum_share_of_revenue": 0.9994895
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 83,
+   "cum_share_of_revenue": 0.9995487
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 84,
+   "cum_share_of_revenue": 0.9996032
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 85,
+   "cum_share_of_revenue": 0.9996534
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 86,
+   "cum_share_of_revenue": 0.9996996
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 87,
+   "cum_share_of_revenue": 0.9997418
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 88,
+   "cum_share_of_revenue": 0.9997803
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 89,
+   "cum_share_of_revenue": 0.9998152
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 90,
+   "cum_share_of_revenue": 0.9998466
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 91,
+   "cum_share_of_revenue": 0.9998749
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 92,
+   "cum_share_of_revenue": 0.9998998
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 93,
+   "cum_share_of_revenue": 0.9999216
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 94,
+   "cum_share_of_revenue": 0.9999405
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 95,
+   "cum_share_of_revenue": 0.9999567
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 96,
+   "cum_share_of_revenue": 0.9999701
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 97,
+   "cum_share_of_revenue": 0.9999812
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 98,
+   "cum_share_of_revenue": 0.9999899
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 99,
+   "cum_share_of_revenue": 0.9999964
+  },
+  {
+   "entity": "product",
+   "top_pct_of_entities": 100,
+   "cum_share_of_revenue": 1.0
+  }
+ ],
+ "pareto_summary": [
+  {
+   "entity": "brand",
+   "n_entities": 2714,
+   "revenue": 485560900.0,
+   "top1pct_share": 0.9006783,
+   "top10pct_share": 0.9815714,
+   "top20pct_share": 0.9928725,
+   "share_entities_for_80pct_revenue": 0.002579219,
+   "gini": 0.9849596
+  },
+  {
+   "entity": "customer",
+   "n_entities": 697470,
+   "revenue": 505126300.0,
+   "top1pct_share": 0.2095553,
+   "top10pct_share": 0.565413,
+   "top20pct_share": 0.7210117,
+   "share_entities_for_80pct_revenue": 0.2811734,
+   "gini": 0.6862945
+  },
+  {
+   "entity": "product",
+   "n_entities": 68076,
+   "revenue": 505126300.0,
+   "top1pct_share": 0.8005851,
+   "top10pct_share": 0.9440074,
+   "top20pct_share": 0.9711234,
+   "share_entities_for_80pct_revenue": 0.009944768,
+   "gini": 0.9582631
+  }
+ ],
+ "heatmap": [
+  {
+   "dow": 1,
+   "hr": 0,
+   "views": 89634,
+   "purchases": 778,
+   "sessions": 18807,
+   "session_conversion": 0.0341894,
+   "revenue": 254036.5
+  },
+  {
+   "dow": 1,
+   "hr": 1,
+   "views": 173361,
+   "purchases": 1549,
+   "sessions": 39572,
+   "session_conversion": 0.03590923,
+   "revenue": 472677.8
+  },
+  {
+   "dow": 1,
+   "hr": 2,
+   "views": 302615,
+   "purchases": 3612,
+   "sessions": 69660,
+   "session_conversion": 0.04755958,
+   "revenue": 1010273.0
+  },
+  {
+   "dow": 1,
+   "hr": 3,
+   "views": 443818,
+   "purchases": 7860,
+   "sessions": 99916,
+   "session_conversion": 0.06866768,
+   "revenue": 2248221.0
+  },
+  {
+   "dow": 1,
+   "hr": 4,
+   "views": 546952,
+   "purchases": 11281,
+   "sessions": 120160,
+   "session_conversion": 0.07790446,
+   "revenue": 3231649.0
+  },
+  {
+   "dow": 1,
+   "hr": 5,
+   "views": 614470,
+   "purchases": 13170,
+   "sessions": 133353,
+   "session_conversion": 0.0799682,
+   "revenue": 3841341.0
+  },
+  {
+   "dow": 1,
+   "hr": 6,
+   "views": 639742,
+   "purchases": 13853,
+   "sessions": 140060,
+   "session_conversion": 0.07952306,
+   "revenue": 4083783.0
+  },
+  {
+   "dow": 1,
+   "hr": 7,
+   "views": 617945,
+   "purchases": 13576,
+   "sessions": 137943,
+   "session_conversion": 0.07967059,
+   "revenue": 3980698.0
+  },
+  {
+   "dow": 1,
+   "hr": 8,
+   "views": 630914,
+   "purchases": 14442,
+   "sessions": 138553,
+   "session_conversion": 0.08225011,
+   "revenue": 4383987.0
+  },
+  {
+   "dow": 1,
+   "hr": 9,
+   "views": 663404,
+   "purchases": 15149,
+   "sessions": 140565,
+   "session_conversion": 0.08199765,
+   "revenue": 4654416.0
+  },
+  {
+   "dow": 1,
+   "hr": 10,
+   "views": 635376,
+   "purchases": 14364,
+   "sessions": 134361,
+   "session_conversion": 0.08152663,
+   "revenue": 4433069.0
+  },
+  {
+   "dow": 1,
+   "hr": 11,
+   "views": 601005,
+   "purchases": 12797,
+   "sessions": 128631,
+   "session_conversion": 0.07597702,
+   "revenue": 3986476.0
+  },
+  {
+   "dow": 1,
+   "hr": 12,
+   "views": 605437,
+   "purchases": 11310,
+   "sessions": 129258,
+   "session_conversion": 0.06871528,
+   "revenue": 3506112.0
+  },
+  {
+   "dow": 1,
+   "hr": 13,
+   "views": 677575,
+   "purchases": 10807,
+   "sessions": 138894,
+   "session_conversion": 0.06193932,
+   "revenue": 3212327.0
+  },
+  {
+   "dow": 1,
+   "hr": 14,
+   "views": 805847,
+   "purchases": 10546,
+   "sessions": 155140,
+   "session_conversion": 0.05542736,
+   "revenue": 3155951.0
+  },
+  {
+   "dow": 1,
+   "hr": 15,
+   "views": 908680,
+   "purchases": 10635,
+   "sessions": 163141,
+   "session_conversion": 0.05149533,
+   "revenue": 3093502.0
+  },
+  {
+   "dow": 1,
+   "hr": 16,
+   "views": 917016,
+   "purchases": 9995,
+   "sessions": 154465,
+   "session_conversion": 0.04902729,
+   "revenue": 2967740.0
+  },
+  {
+   "dow": 1,
+   "hr": 17,
+   "views": 825911,
+   "purchases": 8396,
+   "sessions": 130078,
+   "session_conversion": 0.04832485,
+   "revenue": 2485825.0
+  },
+  {
+   "dow": 1,
+   "hr": 18,
+   "views": 621739,
+   "purchases": 6848,
+   "sessions": 95691,
+   "session_conversion": 0.05040181,
+   "revenue": 2184557.0
+  },
+  {
+   "dow": 1,
+   "hr": 19,
+   "views": 386522,
+   "purchases": 4547,
+   "sessions": 56334,
+   "session_conversion": 0.0531118,
+   "revenue": 1502301.0
+  },
+  {
+   "dow": 1,
+   "hr": 20,
+   "views": 203034,
+   "purchases": 2452,
+   "sessions": 29574,
+   "session_conversion": 0.0584297,
+   "revenue": 888174.1
+  },
+  {
+   "dow": 1,
+   "hr": 21,
+   "views": 118373,
+   "purchases": 1611,
+   "sessions": 17044,
+   "session_conversion": 0.0640108,
+   "revenue": 611836.6
+  },
+  {
+   "dow": 1,
+   "hr": 22,
+   "views": 77152,
+   "purchases": 999,
+   "sessions": 11236,
+   "session_conversion": 0.05553578,
+   "revenue": 357619.6
+  },
+  {
+   "dow": 1,
+   "hr": 23,
+   "views": 61736,
+   "purchases": 665,
+   "sessions": 10248,
+   "session_conversion": 0.05083919,
+   "revenue": 205728.8
+  },
+  {
+   "dow": 2,
+   "hr": 0,
+   "views": 85005,
+   "purchases": 811,
+   "sessions": 17810,
+   "session_conversion": 0.03509264,
+   "revenue": 265653.3
+  },
+  {
+   "dow": 2,
+   "hr": 1,
+   "views": 147434,
+   "purchases": 1337,
+   "sessions": 35174,
+   "session_conversion": 0.03639052,
+   "revenue": 366746.4
+  },
+  {
+   "dow": 2,
+   "hr": 2,
+   "views": 312041,
+   "purchases": 3958,
+   "sessions": 69061,
+   "session_conversion": 0.05205543,
+   "revenue": 1010901.0
+  },
+  {
+   "dow": 2,
+   "hr": 3,
+   "views": 467070,
+   "purchases": 8400,
+   "sessions": 101515,
+   "session_conversion": 0.07155593,
+   "revenue": 2401580.0
+  },
+  {
+   "dow": 2,
+   "hr": 4,
+   "views": 573810,
+   "purchases": 11558,
+   "sessions": 124338,
+   "session_conversion": 0.07751452,
+   "revenue": 3359350.0
+  },
+  {
+   "dow": 2,
+   "hr": 5,
+   "views": 654365,
+   "purchases": 13839,
+   "sessions": 139530,
+   "session_conversion": 0.07966746,
+   "revenue": 4112260.0
+  },
+  {
+   "dow": 2,
+   "hr": 6,
+   "views": 704253,
+   "purchases": 14647,
+   "sessions": 151687,
+   "session_conversion": 0.07707978,
+   "revenue": 4343960.0
+  },
+  {
+   "dow": 2,
+   "hr": 7,
+   "views": 727937,
+   "purchases": 15436,
+   "sessions": 156366,
+   "session_conversion": 0.07945461,
+   "revenue": 4628623.0
+  },
+  {
+   "dow": 2,
+   "hr": 8,
+   "views": 752394,
+   "purchases": 16006,
+   "sessions": 160722,
+   "session_conversion": 0.07911176,
+   "revenue": 4925173.0
+  },
+  {
+   "dow": 2,
+   "hr": 9,
+   "views": 738919,
+   "purchases": 15563,
+   "sessions": 154229,
+   "session_conversion": 0.07614651,
+   "revenue": 4886586.0
+  },
+  {
+   "dow": 2,
+   "hr": 10,
+   "views": 694620,
+   "purchases": 14169,
+   "sessions": 147652,
+   "session_conversion": 0.07374773,
+   "revenue": 4397647.0
+  },
+  {
+   "dow": 2,
+   "hr": 11,
+   "views": 681910,
+   "purchases": 12846,
+   "sessions": 145144,
+   "session_conversion": 0.06776718,
+   "revenue": 3972259.0
+  },
+  {
+   "dow": 2,
+   "hr": 12,
+   "views": 676349,
+   "purchases": 11421,
+   "sessions": 145207,
+   "session_conversion": 0.06271048,
+   "revenue": 3542950.0
+  },
+  {
+   "dow": 2,
+   "hr": 13,
+   "views": 765928,
+   "purchases": 10943,
+   "sessions": 159126,
+   "session_conversion": 0.05547805,
+   "revenue": 3393467.0
+  },
+  {
+   "dow": 2,
+   "hr": 14,
+   "views": 882142,
+   "purchases": 10854,
+   "sessions": 168812,
+   "session_conversion": 0.05209345,
+   "revenue": 3227741.0
+  },
+  {
+   "dow": 2,
+   "hr": 15,
+   "views": 974074,
+   "purchases": 11205,
+   "sessions": 174951,
+   "session_conversion": 0.05117433,
+   "revenue": 3223667.0
+  },
+  {
+   "dow": 2,
+   "hr": 16,
+   "views": 1000681,
+   "purchases": 10768,
+   "sessions": 167835,
+   "session_conversion": 0.0486013,
+   "revenue": 3192190.0
+  },
+  {
+   "dow": 2,
+   "hr": 17,
+   "views": 885619,
+   "purchases": 9019,
+   "sessions": 137728,
+   "session_conversion": 0.04834892,
+   "revenue": 2745446.0
+  },
+  {
+   "dow": 2,
+   "hr": 18,
+   "views": 669259,
+   "purchases": 7166,
+   "sessions": 102984,
+   "session_conversion": 0.04909501,
+   "revenue": 2346209.0
+  },
+  {
+   "dow": 2,
+   "hr": 19,
+   "views": 419733,
+   "purchases": 4838,
+   "sessions": 61155,
+   "session_conversion": 0.05266945,
+   "revenue": 1613348.0
+  },
+  {
+   "dow": 2,
+   "hr": 20,
+   "views": 217870,
+   "purchases": 2802,
+   "sessions": 31438,
+   "session_conversion": 0.05897322,
+   "revenue": 989121.1
+  },
+  {
+   "dow": 2,
+   "hr": 21,
+   "views": 128928,
+   "purchases": 1788,
+   "sessions": 18373,
+   "session_conversion": 0.06204757,
+   "revenue": 676301.5
+  },
+  {
+   "dow": 2,
+   "hr": 22,
+   "views": 79305,
+   "purchases": 1081,
+   "sessions": 11859,
+   "session_conversion": 0.05919555,
+   "revenue": 405250.9
+  },
+  {
+   "dow": 2,
+   "hr": 23,
+   "views": 66467,
+   "purchases": 837,
+   "sessions": 10863,
+   "session_conversion": 0.05283992,
+   "revenue": 283201.9
+  },
+  {
+   "dow": 3,
+   "hr": 0,
+   "views": 86751,
+   "purchases": 789,
+   "sessions": 17540,
+   "session_conversion": 0.03597491,
+   "revenue": 255164.2
+  },
+  {
+   "dow": 3,
+   "hr": 1,
+   "views": 159645,
+   "purchases": 1509,
+   "sessions": 37271,
+   "session_conversion": 0.03871643,
+   "revenue": 427796.2
+  },
+  {
+   "dow": 3,
+   "hr": 2,
+   "views": 320916,
+   "purchases": 3869,
+   "sessions": 71727,
+   "session_conversion": 0.04988359,
+   "revenue": 1044478.0
+  },
+  {
+   "dow": 3,
+   "hr": 3,
+   "views": 460679,
+   "purchases": 8412,
+   "sessions": 101141,
+   "session_conversion": 0.07134594,
+   "revenue": 2425558.0
+  },
+  {
+   "dow": 3,
+   "hr": 4,
+   "views": 577850,
+   "purchases": 11515,
+   "sessions": 124984,
+   "session_conversion": 0.07757793,
+   "revenue": 3303668.0
+  },
+  {
+   "dow": 3,
+   "hr": 5,
+   "views": 651664,
+   "purchases": 13635,
+   "sessions": 138355,
+   "session_conversion": 0.08006216,
+   "revenue": 4005129.0
+  },
+  {
+   "dow": 3,
+   "hr": 6,
+   "views": 687928,
+   "purchases": 14964,
+   "sessions": 148314,
+   "session_conversion": 0.07999245,
+   "revenue": 4513870.0
+  },
+  {
+   "dow": 3,
+   "hr": 7,
+   "views": 701558,
+   "purchases": 15150,
+   "sessions": 153962,
+   "session_conversion": 0.07963653,
+   "revenue": 4566398.0
+  },
+  {
+   "dow": 3,
+   "hr": 8,
+   "views": 726419,
+   "purchases": 15518,
+   "sessions": 155009,
+   "session_conversion": 0.0799631,
+   "revenue": 4643208.0
+  },
+  {
+   "dow": 3,
+   "hr": 9,
+   "views": 716403,
+   "purchases": 16179,
+   "sessions": 152306,
+   "session_conversion": 0.08039736,
+   "revenue": 5017104.0
+  },
+  {
+   "dow": 3,
+   "hr": 10,
+   "views": 696687,
+   "purchases": 15101,
+   "sessions": 148286,
+   "session_conversion": 0.07786979,
+   "revenue": 4668784.0
+  },
+  {
+   "dow": 3,
+   "hr": 11,
+   "views": 661657,
+   "purchases": 13511,
+   "sessions": 141737,
+   "session_conversion": 0.07378454,
+   "revenue": 4239166.0
+  },
+  {
+   "dow": 3,
+   "hr": 12,
+   "views": 661075,
+   "purchases": 12614,
+   "sessions": 142237,
+   "session_conversion": 0.06899049,
+   "revenue": 3886958.0
+  },
+  {
+   "dow": 3,
+   "hr": 13,
+   "views": 749528,
+   "purchases": 11873,
+   "sessions": 154016,
+   "session_conversion": 0.06136375,
+   "revenue": 3697009.0
+  },
+  {
+   "dow": 3,
+   "hr": 14,
+   "views": 854696,
+   "purchases": 11519,
+   "sessions": 164519,
+   "session_conversion": 0.0553857,
+   "revenue": 3462071.0
+  },
+  {
+   "dow": 3,
+   "hr": 15,
+   "views": 963282,
+   "purchases": 11497,
+   "sessions": 172764,
+   "session_conversion": 0.0527772,
+   "revenue": 3320375.0
+  },
+  {
+   "dow": 3,
+   "hr": 16,
+   "views": 982651,
+   "purchases": 10705,
+   "sessions": 164360,
+   "session_conversion": 0.04968971,
+   "revenue": 3088051.0
+  },
+  {
+   "dow": 3,
+   "hr": 17,
+   "views": 882154,
+   "purchases": 9333,
+   "sessions": 139161,
+   "session_conversion": 0.04859839,
+   "revenue": 2725908.0
+  },
+  {
+   "dow": 3,
+   "hr": 18,
+   "views": 664799,
+   "purchases": 6982,
+   "sessions": 103877,
+   "session_conversion": 0.04816273,
+   "revenue": 2187352.0
+  },
+  {
+   "dow": 3,
+   "hr": 19,
+   "views": 413040,
+   "purchases": 5055,
+   "sessions": 60432,
+   "session_conversion": 0.05331612,
+   "revenue": 1679200.0
+  },
+  {
+   "dow": 3,
+   "hr": 20,
+   "views": 226647,
+   "purchases": 2903,
+   "sessions": 32915,
+   "session_conversion": 0.05912198,
+   "revenue": 1022059.0
+  },
+  {
+   "dow": 3,
+   "hr": 21,
+   "views": 130813,
+   "purchases": 1757,
+   "sessions": 19196,
+   "session_conversion": 0.06282559,
+   "revenue": 647954.1
+  },
+  {
+   "dow": 3,
+   "hr": 22,
+   "views": 83973,
+   "purchases": 1285,
+   "sessions": 12219,
+   "session_conversion": 0.06277109,
+   "revenue": 453339.3
+  },
+  {
+   "dow": 3,
+   "hr": 23,
+   "views": 65822,
+   "purchases": 736,
+   "sessions": 10731,
+   "session_conversion": 0.05116019,
+   "revenue": 244676.5
+  },
+  {
+   "dow": 4,
+   "hr": 0,
+   "views": 98863,
+   "purchases": 1000,
+   "sessions": 19642,
+   "session_conversion": 0.04032176,
+   "revenue": 303914.0
+  },
+  {
+   "dow": 4,
+   "hr": 1,
+   "views": 150734,
+   "purchases": 1424,
+   "sessions": 35034,
+   "session_conversion": 0.03924759,
+   "revenue": 378359.5
+  },
+  {
+   "dow": 4,
+   "hr": 2,
+   "views": 325530,
+   "purchases": 4110,
+   "sessions": 71440,
+   "session_conversion": 0.05286954,
+   "revenue": 1086962.0
+  },
+  {
+   "dow": 4,
+   "hr": 3,
+   "views": 470325,
+   "purchases": 8563,
+   "sessions": 101539,
+   "session_conversion": 0.07311476,
+   "revenue": 2422172.0
+  },
+  {
+   "dow": 4,
+   "hr": 4,
+   "views": 586017,
+   "purchases": 11631,
+   "sessions": 125766,
+   "session_conversion": 0.07709556,
+   "revenue": 3269341.0
+  },
+  {
+   "dow": 4,
+   "hr": 5,
+   "views": 619393,
+   "purchases": 13119,
+   "sessions": 133939,
+   "session_conversion": 0.07967806,
+   "revenue": 3897428.0
+  },
+  {
+   "dow": 4,
+   "hr": 6,
+   "views": 679198,
+   "purchases": 14777,
+   "sessions": 143935,
+   "session_conversion": 0.08035572,
+   "revenue": 4423620.0
+  },
+  {
+   "dow": 4,
+   "hr": 7,
+   "views": 700911,
+   "purchases": 15025,
+   "sessions": 150528,
+   "session_conversion": 0.07898198,
+   "revenue": 4514586.0
+  },
+  {
+   "dow": 4,
+   "hr": 8,
+   "views": 735237,
+   "purchases": 15729,
+   "sessions": 161368,
+   "session_conversion": 0.07588865,
+   "revenue": 4817599.0
+  },
+  {
+   "dow": 4,
+   "hr": 9,
+   "views": 707662,
+   "purchases": 15292,
+   "sessions": 148748,
+   "session_conversion": 0.07733213,
+   "revenue": 4724336.0
+  },
+  {
+   "dow": 4,
+   "hr": 10,
+   "views": 683317,
+   "purchases": 14050,
+   "sessions": 144227,
+   "session_conversion": 0.07561691,
+   "revenue": 4392256.0
+  },
+  {
+   "dow": 4,
+   "hr": 11,
+   "views": 659850,
+   "purchases": 12880,
+   "sessions": 140609,
+   "session_conversion": 0.07113343,
+   "revenue": 4107409.0
+  },
+  {
+   "dow": 4,
+   "hr": 12,
+   "views": 657728,
+   "purchases": 11123,
+   "sessions": 140281,
+   "session_conversion": 0.06218946,
+   "revenue": 3421434.0
+  },
+  {
+   "dow": 4,
+   "hr": 13,
+   "views": 765199,
+   "purchases": 10868,
+   "sessions": 155609,
+   "session_conversion": 0.05756736,
+   "revenue": 3303949.0
+  },
+  {
+   "dow": 4,
+   "hr": 14,
+   "views": 934792,
+   "purchases": 11305,
+   "sessions": 175668,
+   "session_conversion": 0.05164287,
+   "revenue": 3373251.0
+  },
+  {
+   "dow": 4,
+   "hr": 15,
+   "views": 939609,
+   "purchases": 10859,
+   "sessions": 167521,
+   "session_conversion": 0.05199945,
+   "revenue": 3198293.0
+  },
+  {
+   "dow": 4,
+   "hr": 16,
+   "views": 984187,
+   "purchases": 10434,
+   "sessions": 157102,
+   "session_conversion": 0.05082685,
+   "revenue": 3109371.0
+  },
+  {
+   "dow": 4,
+   "hr": 17,
+   "views": 1005228,
+   "purchases": 9437,
+   "sessions": 147185,
+   "session_conversion": 0.04894521,
+   "revenue": 2842917.0
+  },
+  {
+   "dow": 4,
+   "hr": 18,
+   "views": 784969,
+   "purchases": 7363,
+   "sessions": 110341,
+   "session_conversion": 0.04438966,
+   "revenue": 2494477.0
+  },
+  {
+   "dow": 4,
+   "hr": 19,
+   "views": 568648,
+   "purchases": 4705,
+   "sessions": 66910,
+   "session_conversion": 0.04674936,
+   "revenue": 1544812.0
+  },
+  {
+   "dow": 4,
+   "hr": 20,
+   "views": 372293,
+   "purchases": 2753,
+   "sessions": 41627,
+   "session_conversion": 0.04384174,
+   "revenue": 935939.0
+  },
+  {
+   "dow": 4,
+   "hr": 21,
+   "views": 228248,
+   "purchases": 1777,
+   "sessions": 24327,
+   "session_conversion": 0.04727258,
+   "revenue": 683811.4
+  },
+  {
+   "dow": 4,
+   "hr": 22,
+   "views": 137936,
+   "purchases": 1171,
+   "sessions": 15680,
+   "session_conversion": 0.05,
+   "revenue": 436137.1
+  },
+  {
+   "dow": 4,
+   "hr": 23,
+   "views": 107778,
+   "purchases": 822,
+   "sessions": 13932,
+   "session_conversion": 0.04306632,
+   "revenue": 314409.8
+  },
+  {
+   "dow": 5,
+   "hr": 0,
+   "views": 161952,
+   "purchases": 929,
+   "sessions": 27027,
+   "session_conversion": 0.02767603,
+   "revenue": 279664.3
+  },
+  {
+   "dow": 5,
+   "hr": 1,
+   "views": 281331,
+   "purchases": 1450,
+   "sessions": 50780,
+   "session_conversion": 0.02591571,
+   "revenue": 421059.3
+  },
+  {
+   "dow": 5,
+   "hr": 2,
+   "views": 535759,
+   "purchases": 3828,
+   "sessions": 97101,
+   "session_conversion": 0.03654957,
+   "revenue": 1044933.0
+  },
+  {
+   "dow": 5,
+   "hr": 3,
+   "views": 694679,
+   "purchases": 8330,
+   "sessions": 126185,
+   "session_conversion": 0.05804969,
+   "revenue": 2348045.0
+  },
+  {
+   "dow": 5,
+   "hr": 4,
+   "views": 797082,
+   "purchases": 11377,
+   "sessions": 144783,
+   "session_conversion": 0.065574,
+   "revenue": 3320440.0
+  },
+  {
+   "dow": 5,
+   "hr": 5,
+   "views": 867312,
+   "purchases": 13234,
+   "sessions": 157510,
+   "session_conversion": 0.06822424,
+   "revenue": 3961847.0
+  },
+  {
+   "dow": 5,
+   "hr": 6,
+   "views": 871028,
+   "purchases": 13883,
+   "sessions": 160327,
+   "session_conversion": 0.06963893,
+   "revenue": 4174645.0
+  },
+  {
+   "dow": 5,
+   "hr": 7,
+   "views": 906783,
+   "purchases": 14414,
+   "sessions": 170150,
+   "session_conversion": 0.06749339,
+   "revenue": 4325023.0
+  },
+  {
+   "dow": 5,
+   "hr": 8,
+   "views": 977047,
+   "purchases": 14761,
+   "sessions": 179012,
+   "session_conversion": 0.0644873,
+   "revenue": 4527105.0
+  },
+  {
+   "dow": 5,
+   "hr": 9,
+   "views": 982287,
+   "purchases": 15115,
+   "sessions": 178689,
+   "session_conversion": 0.06539854,
+   "revenue": 4723082.0
+  },
+  {
+   "dow": 5,
+   "hr": 10,
+   "views": 928672,
+   "purchases": 14033,
+   "sessions": 168573,
+   "session_conversion": 0.06413839,
+   "revenue": 4345582.0
+  },
+  {
+   "dow": 5,
+   "hr": 11,
+   "views": 887391,
+   "purchases": 13251,
+   "sessions": 168912,
+   "session_conversion": 0.0605996,
+   "revenue": 4170611.0
+  },
+  {
+   "dow": 5,
+   "hr": 12,
+   "views": 870853,
+   "purchases": 11678,
+   "sessions": 164492,
+   "session_conversion": 0.05648907,
+   "revenue": 3600927.0
+  },
+  {
+   "dow": 5,
+   "hr": 13,
+   "views": 993096,
+   "purchases": 11919,
+   "sessions": 178064,
+   "session_conversion": 0.05314943,
+   "revenue": 3752033.0
+  },
+  {
+   "dow": 5,
+   "hr": 14,
+   "views": 1095355,
+   "purchases": 11269,
+   "sessions": 180884,
+   "session_conversion": 0.05065677,
+   "revenue": 3393727.0
+  },
+  {
+   "dow": 5,
+   "hr": 15,
+   "views": 1161813,
+   "purchases": 10894,
+   "sessions": 177702,
+   "session_conversion": 0.04789479,
+   "revenue": 3183758.0
+  },
+  {
+   "dow": 5,
+   "hr": 16,
+   "views": 1176849,
+   "purchases": 10121,
+   "sessions": 167677,
+   "session_conversion": 0.0460409,
+   "revenue": 2978017.0
+  },
+  {
+   "dow": 5,
+   "hr": 17,
+   "views": 1087863,
+   "purchases": 8693,
+   "sessions": 146854,
+   "session_conversion": 0.04364198,
+   "revenue": 2598246.0
+  },
+  {
+   "dow": 5,
+   "hr": 18,
+   "views": 902810,
+   "purchases": 6931,
+   "sessions": 116495,
+   "session_conversion": 0.0427057,
+   "revenue": 2154465.0
+  },
+  {
+   "dow": 5,
+   "hr": 19,
+   "views": 671487,
+   "purchases": 4659,
+   "sessions": 81981,
+   "session_conversion": 0.03917981,
+   "revenue": 1491178.0
+  },
+  {
+   "dow": 5,
+   "hr": 20,
+   "views": 421429,
+   "purchases": 2969,
+   "sessions": 49812,
+   "session_conversion": 0.0395487,
+   "revenue": 970266.3
+  },
+  {
+   "dow": 5,
+   "hr": 21,
+   "views": 233541,
+   "purchases": 1792,
+   "sessions": 28005,
+   "session_conversion": 0.04202821,
+   "revenue": 605610.6
+  },
+  {
+   "dow": 5,
+   "hr": 22,
+   "views": 140533,
+   "purchases": 1140,
+   "sessions": 17541,
+   "session_conversion": 0.04572145,
+   "revenue": 402311.6
+  },
+  {
+   "dow": 5,
+   "hr": 23,
+   "views": 75046,
+   "purchases": 790,
+   "sessions": 11635,
+   "session_conversion": 0.04899012,
+   "revenue": 274297.4
+  },
+  {
+   "dow": 6,
+   "hr": 0,
+   "views": 107779,
+   "purchases": 823,
+   "sessions": 19525,
+   "session_conversion": 0.03462228,
+   "revenue": 286168.2
+  },
+  {
+   "dow": 6,
+   "hr": 1,
+   "views": 270159,
+   "purchases": 1419,
+   "sessions": 44056,
+   "session_conversion": 0.02921282,
+   "revenue": 401595.3
+  },
+  {
+   "dow": 6,
+   "hr": 2,
+   "views": 489771,
+   "purchases": 3266,
+   "sessions": 81722,
+   "session_conversion": 0.03669758,
+   "revenue": 858987.3
+  },
+  {
+   "dow": 6,
+   "hr": 3,
+   "views": 629742,
+   "purchases": 7137,
+   "sessions": 114200,
+   "session_conversion": 0.05470228,
+   "revenue": 1963767.0
+  },
+  {
+   "dow": 6,
+   "hr": 4,
+   "views": 826933,
+   "purchases": 10480,
+   "sessions": 154286,
+   "session_conversion": 0.05660267,
+   "revenue": 2989270.0
+  },
+  {
+   "dow": 6,
+   "hr": 5,
+   "views": 944780,
+   "purchases": 12600,
+   "sessions": 172070,
+   "session_conversion": 0.06091126,
+   "revenue": 3559055.0
+  },
+  {
+   "dow": 6,
+   "hr": 6,
+   "views": 988153,
+   "purchases": 13635,
+   "sessions": 179159,
+   "session_conversion": 0.0616938,
+   "revenue": 3977969.0
+  },
+  {
+   "dow": 6,
+   "hr": 7,
+   "views": 993641,
+   "purchases": 14377,
+   "sessions": 181067,
+   "session_conversion": 0.06548957,
+   "revenue": 4228226.0
+  },
+  {
+   "dow": 6,
+   "hr": 8,
+   "views": 981732,
+   "purchases": 19476,
+   "sessions": 180523,
+   "session_conversion": 0.09244251,
+   "revenue": 6008295.0
+  },
+  {
+   "dow": 6,
+   "hr": 9,
+   "views": 935096,
+   "purchases": 25080,
+   "sessions": 171235,
+   "session_conversion": 0.1093176,
+   "revenue": 8073867.0
+  },
+  {
+   "dow": 6,
+   "hr": 10,
+   "views": 966748,
+   "purchases": 23776,
+   "sessions": 173001,
+   "session_conversion": 0.1004965,
+   "revenue": 7679692.0
+  },
+  {
+   "dow": 6,
+   "hr": 11,
+   "views": 953190,
+   "purchases": 20543,
+   "sessions": 171303,
+   "session_conversion": 0.09569593,
+   "revenue": 6542078.0
+  },
+  {
+   "dow": 6,
+   "hr": 12,
+   "views": 949357,
+   "purchases": 20662,
+   "sessions": 172254,
+   "session_conversion": 0.09103417,
+   "revenue": 6748717.0
+  },
+  {
+   "dow": 6,
+   "hr": 13,
+   "views": 981580,
+   "purchases": 19172,
+   "sessions": 177052,
+   "session_conversion": 0.08413912,
+   "revenue": 6067459.0
+  },
+  {
+   "dow": 6,
+   "hr": 14,
+   "views": 1043498,
+   "purchases": 19008,
+   "sessions": 181105,
+   "session_conversion": 0.07820877,
+   "revenue": 5964717.0
+  },
+  {
+   "dow": 6,
+   "hr": 15,
+   "views": 1077427,
+   "purchases": 13379,
+   "sessions": 174977,
+   "session_conversion": 0.05247547,
+   "revenue": 3977028.0
+  },
+  {
+   "dow": 6,
+   "hr": 16,
+   "views": 1119866,
+   "purchases": 8676,
+   "sessions": 164137,
+   "session_conversion": 0.04134351,
+   "revenue": 2463327.0
+  },
+  {
+   "dow": 6,
+   "hr": 17,
+   "views": 1091316,
+   "purchases": 7965,
+   "sessions": 150025,
+   "session_conversion": 0.03886686,
+   "revenue": 2338503.0
+  },
+  {
+   "dow": 6,
+   "hr": 18,
+   "views": 941936,
+   "purchases": 6365,
+   "sessions": 122635,
+   "session_conversion": 0.03768908,
+   "revenue": 1977194.0
+  },
+  {
+   "dow": 6,
+   "hr": 19,
+   "views": 677763,
+   "purchases": 4494,
+   "sessions": 84039,
+   "session_conversion": 0.03711372,
+   "revenue": 1436033.0
+  },
+  {
+   "dow": 6,
+   "hr": 20,
+   "views": 403418,
+   "purchases": 3118,
+   "sessions": 49644,
+   "session_conversion": 0.04282491,
+   "revenue": 1073704.0
+  },
+  {
+   "dow": 6,
+   "hr": 21,
+   "views": 233293,
+   "purchases": 1834,
+   "sessions": 28920,
+   "session_conversion": 0.04253112,
+   "revenue": 630751.5
+  },
+  {
+   "dow": 6,
+   "hr": 22,
+   "views": 120996,
+   "purchases": 1284,
+   "sessions": 16898,
+   "session_conversion": 0.0492366,
+   "revenue": 462160.1
+  },
+  {
+   "dow": 6,
+   "hr": 23,
+   "views": 98293,
+   "purchases": 903,
+   "sessions": 13525,
+   "session_conversion": 0.04288355,
+   "revenue": 343673.0
+  },
+  {
+   "dow": 7,
+   "hr": 0,
+   "views": 99302,
+   "purchases": 641,
+   "sessions": 15309,
+   "session_conversion": 0.03292181,
+   "revenue": 216295.9
+  },
+  {
+   "dow": 7,
+   "hr": 1,
+   "views": 167730,
+   "purchases": 1053,
+   "sessions": 28829,
+   "session_conversion": 0.03427105,
+   "revenue": 274721.7
+  },
+  {
+   "dow": 7,
+   "hr": 2,
+   "views": 345509,
+   "purchases": 2481,
+   "sessions": 60730,
+   "session_conversion": 0.0403919,
+   "revenue": 688306.2
+  },
+  {
+   "dow": 7,
+   "hr": 3,
+   "views": 573914,
+   "purchases": 7266,
+   "sessions": 98748,
+   "session_conversion": 0.07525216,
+   "revenue": 2114640.0
+  },
+  {
+   "dow": 7,
+   "hr": 4,
+   "views": 783963,
+   "purchases": 17390,
+   "sessions": 134609,
+   "session_conversion": 0.1070731,
+   "revenue": 5036866.0
+  },
+  {
+   "dow": 7,
+   "hr": 5,
+   "views": 882470,
+   "purchases": 21832,
+   "sessions": 153700,
+   "session_conversion": 0.1124723,
+   "revenue": 6502248.0
+  },
+  {
+   "dow": 7,
+   "hr": 6,
+   "views": 897561,
+   "purchases": 23668,
+   "sessions": 161799,
+   "session_conversion": 0.1132949,
+   "revenue": 7067557.0
+  },
+  {
+   "dow": 7,
+   "hr": 7,
+   "views": 906769,
+   "purchases": 24131,
+   "sessions": 167642,
+   "session_conversion": 0.1120006,
+   "revenue": 7234812.0
+  },
+  {
+   "dow": 7,
+   "hr": 8,
+   "views": 897701,
+   "purchases": 24522,
+   "sessions": 170306,
+   "session_conversion": 0.1109943,
+   "revenue": 7499584.0
+  },
+  {
+   "dow": 7,
+   "hr": 9,
+   "views": 880256,
+   "purchases": 24238,
+   "sessions": 169367,
+   "session_conversion": 0.1120525,
+   "revenue": 7588907.0
+  },
+  {
+   "dow": 7,
+   "hr": 10,
+   "views": 946600,
+   "purchases": 25451,
+   "sessions": 169049,
+   "session_conversion": 0.116972,
+   "revenue": 7916708.0
+  },
+  {
+   "dow": 7,
+   "hr": 11,
+   "views": 976546,
+   "purchases": 25752,
+   "sessions": 164765,
+   "session_conversion": 0.1164325,
+   "revenue": 8101702.0
+  },
+  {
+   "dow": 7,
+   "hr": 12,
+   "views": 977407,
+   "purchases": 24288,
+   "sessions": 164249,
+   "session_conversion": 0.1115258,
+   "revenue": 7497548.0
+  },
+  {
+   "dow": 7,
+   "hr": 13,
+   "views": 1011497,
+   "purchases": 23223,
+   "sessions": 166274,
+   "session_conversion": 0.1055607,
+   "revenue": 7105543.0
+  },
+  {
+   "dow": 7,
+   "hr": 14,
+   "views": 1077434,
+   "purchases": 22335,
+   "sessions": 170593,
+   "session_conversion": 0.1005024,
+   "revenue": 6777095.0
+  },
+  {
+   "dow": 7,
+   "hr": 15,
+   "views": 1092902,
+   "purchases": 21762,
+   "sessions": 164107,
+   "session_conversion": 0.09654677,
+   "revenue": 6416457.0
+  },
+  {
+   "dow": 7,
+   "hr": 16,
+   "views": 1089502,
+   "purchases": 21293,
+   "sessions": 151723,
+   "session_conversion": 0.1009998,
+   "revenue": 6127632.0
+  },
+  {
+   "dow": 7,
+   "hr": 17,
+   "views": 1103929,
+   "purchases": 23371,
+   "sessions": 138211,
+   "session_conversion": 0.09368285,
+   "revenue": 6785078.0
+  },
+  {
+   "dow": 7,
+   "hr": 18,
+   "views": 595004,
+   "purchases": 6308,
+   "sessions": 90796,
+   "session_conversion": 0.05239218,
+   "revenue": 2116310.0
+  },
+  {
+   "dow": 7,
+   "hr": 19,
+   "views": 438732,
+   "purchases": 5512,
+   "sessions": 63527,
+   "session_conversion": 0.05585027,
+   "revenue": 1829492.0
+  },
+  {
+   "dow": 7,
+   "hr": 20,
+   "views": 245102,
+   "purchases": 3048,
+   "sessions": 35217,
+   "session_conversion": 0.05846608,
+   "revenue": 1032680.0
+  },
+  {
+   "dow": 7,
+   "hr": 21,
+   "views": 139751,
+   "purchases": 2038,
+   "sessions": 19708,
+   "session_conversion": 0.06581084,
+   "revenue": 761415.1
+  },
+  {
+   "dow": 7,
+   "hr": 22,
+   "views": 83081,
+   "purchases": 1166,
+   "sessions": 12003,
+   "session_conversion": 0.06165125,
+   "revenue": 435960.9
+  },
+  {
+   "dow": 7,
+   "hr": 23,
+   "views": 66053,
+   "purchases": 840,
+   "sessions": 10984,
+   "session_conversion": 0.050437,
+   "revenue": 315624.2
+  }
+ ],
+ "daily": [
+  {
+   "day": "2019-10-01",
+   "views": 1208217,
+   "carts": 16193,
+   "purchases": 19305,
+   "revenue": 6275579.0,
+   "active_users": 190188
+  },
+  {
+   "day": "2019-10-02",
+   "views": 1154513,
+   "carts": 16871,
+   "purchases": 19469,
+   "revenue": 6213629.0,
+   "active_users": 184965
+  },
+  {
+   "day": "2019-10-03",
+   "views": 1088667,
+   "carts": 18702,
+   "purchases": 19255,
+   "revenue": 6233783.0,
+   "active_users": 170668
+  },
+  {
+   "day": "2019-10-04",
+   "views": 1346243,
+   "carts": 42657,
+   "purchases": 27039,
+   "revenue": 8623058.0,
+   "active_users": 209410
+  },
+  {
+   "day": "2019-10-05",
+   "views": 1271278,
+   "carts": 34564,
+   "purchases": 23492,
+   "revenue": 7341094.0,
+   "active_users": 194958
+  },
+  {
+   "day": "2019-10-06",
+   "views": 1264000,
+   "carts": 30995,
+   "purchases": 22169,
+   "revenue": 6737258.0,
+   "active_users": 193210
+  },
+  {
+   "day": "2019-10-07",
+   "views": 1161026,
+   "carts": 17570,
+   "purchases": 21378,
+   "revenue": 6348189.0,
+   "active_users": 186951
+  },
+  {
+   "day": "2019-10-08",
+   "views": 1329054,
+   "carts": 17952,
+   "purchases": 23071,
+   "revenue": 6819701.0,
+   "active_users": 221204
+  },
+  {
+   "day": "2019-10-09",
+   "views": 1306301,
+   "carts": 17886,
+   "purchases": 22747,
+   "revenue": 6855326.0,
+   "active_users": 214140
+  },
+  {
+   "day": "2019-10-10",
+   "views": 1243027,
+   "carts": 18336,
+   "purchases": 21992,
+   "revenue": 6665413.0,
+   "active_users": 205321
+  },
+  {
+   "day": "2019-10-11",
+   "views": 1447615,
+   "carts": 20733,
+   "purchases": 26224,
+   "revenue": 7716209.0,
+   "active_users": 230533
+  },
+  {
+   "day": "2019-10-12",
+   "views": 1433772,
+   "carts": 19998,
+   "purchases": 25373,
+   "revenue": 7307692.0,
+   "active_users": 208355
+  },
+  {
+   "day": "2019-10-13",
+   "views": 1584605,
+   "carts": 24124,
+   "purchases": 29561,
+   "revenue": 8457606.0,
+   "active_users": 225942
+  },
+  {
+   "day": "2019-10-14",
+   "views": 1381359,
+   "carts": 43591,
+   "purchases": 28405,
+   "revenue": 9356692.0,
+   "active_users": 209089
+  },
+  {
+   "day": "2019-10-15",
+   "views": 1466233,
+   "carts": 48066,
+   "purchases": 26371,
+   "revenue": 8652872.0,
+   "active_users": 230135
+  },
+  {
+   "day": "2019-10-16",
+   "views": 1445656,
+   "carts": 43936,
+   "purchases": 31393,
+   "revenue": 9747165.0,
+   "active_users": 230199
+  },
+  {
+   "day": "2019-10-17",
+   "views": 1338254,
+   "carts": 39281,
+   "purchases": 28317,
+   "revenue": 9026019.0,
+   "active_users": 208477
+  },
+  {
+   "day": "2019-10-18",
+   "views": 1415731,
+   "carts": 38879,
+   "purchases": 25849,
+   "revenue": 8154782.0,
+   "active_users": 229463
+  },
+  {
+   "day": "2019-10-19",
+   "views": 1385096,
+   "carts": 38285,
+   "purchases": 24657,
+   "revenue": 7562479.0,
+   "active_users": 217920
+  },
+  {
+   "day": "2019-10-20",
+   "views": 1444285,
+   "carts": 39375,
+   "purchases": 25097,
+   "revenue": 7515169.0,
+   "active_users": 231849
+  },
+  {
+   "day": "2019-10-21",
+   "views": 1343491,
+   "carts": 35485,
+   "purchases": 25165,
+   "revenue": 7862144.0,
+   "active_users": 225269
+  },
+  {
+   "day": "2019-10-22",
+   "views": 1354475,
+   "carts": 36027,
+   "purchases": 25383,
+   "revenue": 7913671.0,
+   "active_users": 223384
+  },
+  {
+   "day": "2019-10-23",
+   "views": 1319922,
+   "carts": 35372,
+   "purchases": 24730,
+   "revenue": 7614085.0,
+   "active_users": 219100
+  },
+  {
+   "day": "2019-10-24",
+   "views": 1256718,
+   "carts": 34592,
+   "purchases": 23999,
+   "revenue": 7470345.0,
+   "active_users": 206937
+  },
+  {
+   "day": "2019-10-25",
+   "views": 1374431,
+   "carts": 35551,
+   "purchases": 23883,
+   "revenue": 7235218.0,
+   "active_users": 223258
+  },
+  {
+   "day": "2019-10-26",
+   "views": 1289782,
+   "carts": 33722,
+   "purchases": 22653,
+   "revenue": 6917603.0,
+   "active_users": 202172
+  },
+  {
+   "day": "2019-10-27",
+   "views": 1330852,
+   "carts": 33147,
+   "purchases": 23401,
+   "revenue": 7197521.0,
+   "active_users": 201359
+  },
+  {
+   "day": "2019-10-28",
+   "views": 1221888,
+   "carts": 17193,
+   "purchases": 21111,
+   "revenue": 6591445.0,
+   "active_users": 195563
+  },
+  {
+   "day": "2019-10-29",
+   "views": 1190032,
+   "carts": 16597,
+   "purchases": 20372,
+   "revenue": 6432162.0,
+   "active_users": 193168
+  },
+  {
+   "day": "2019-10-30",
+   "views": 1172284,
+   "carts": 16458,
+   "purchases": 20815,
+   "revenue": 6633882.0,
+   "active_users": 191965
+  },
+  {
+   "day": "2019-10-31",
+   "views": 1208521,
+   "carts": 16305,
+   "purchases": 20097,
+   "revenue": 6455422.0,
+   "active_users": 198571
+  },
+  {
+   "day": "2019-11-01",
+   "views": 1403948,
+   "carts": 18349,
+   "purchases": 22457,
+   "revenue": 6949402.0,
+   "active_users": 223108
+  },
+  {
+   "day": "2019-11-02",
+   "views": 1514263,
+   "carts": 18808,
+   "purchases": 21863,
+   "revenue": 6389578.0,
+   "active_users": 234685
+  },
+  {
+   "day": "2019-11-03",
+   "views": 1525357,
+   "carts": 19538,
+   "purchases": 22145,
+   "revenue": 6656920.0,
+   "active_users": 240187
+  },
+  {
+   "day": "2019-11-04",
+   "views": 1744242,
+   "carts": 21377,
+   "purchases": 26889,
+   "revenue": 8033900.0,
+   "active_users": 275612
+  },
+  {
+   "day": "2019-11-05",
+   "views": 1673087,
+   "carts": 18800,
+   "purchases": 24872,
+   "revenue": 7248732.0,
+   "active_users": 262338
+  },
+  {
+   "day": "2019-11-06",
+   "views": 1649781,
+   "carts": 19124,
+   "purchases": 25319,
+   "revenue": 7397761.0,
+   "active_users": 256887
+  },
+  {
+   "day": "2019-11-07",
+   "views": 1752467,
+   "carts": 18908,
+   "purchases": 24862,
+   "revenue": 7061935.0,
+   "active_users": 278988
+  },
+  {
+   "day": "2019-11-08",
+   "views": 1793283,
+   "carts": 74953,
+   "purchases": 25714,
+   "revenue": 7742040.0,
+   "active_users": 286053
+  },
+  {
+   "day": "2019-11-09",
+   "views": 1784963,
+   "carts": 67856,
+   "purchases": 22767,
+   "revenue": 6646760.0,
+   "active_users": 268643
+  },
+  {
+   "day": "2019-11-10",
+   "views": 1846063,
+   "carts": 69413,
+   "purchases": 22878,
+   "revenue": 6633475.0,
+   "active_users": 276198
+  },
+  {
+   "day": "2019-11-11",
+   "views": 1909244,
+   "carts": 72723,
+   "purchases": 24930,
+   "revenue": 7255159.0,
+   "active_users": 292400
+  },
+  {
+   "day": "2019-11-12",
+   "views": 1895060,
+   "carts": 67597,
+   "purchases": 22725,
+   "revenue": 6782115.0,
+   "active_users": 285994
+  },
+  {
+   "day": "2019-11-13",
+   "views": 1924916,
+   "carts": 69247,
+   "purchases": 22548,
+   "revenue": 6812880.0,
+   "active_users": 285408
+  },
+  {
+   "day": "2019-11-14",
+   "views": 2877071,
+   "carts": 165541,
+   "purchases": 22124,
+   "revenue": 6949925.0,
+   "active_users": 308842
+  },
+  {
+   "day": "2019-11-15",
+   "views": 5737078,
+   "carts": 468262,
+   "purchases": 0,
+   "revenue": 0.0,
+   "active_users": 379786
+  },
+  {
+   "day": "2019-11-16",
+   "views": 6027799,
+   "carts": 392878,
+   "purchases": 68247,
+   "revenue": 23442970.0,
+   "active_users": 487327
+  },
+  {
+   "day": "2019-11-17",
+   "views": 5783122,
+   "carts": 411604,
+   "purchases": 185195,
+   "revenue": 57774480.0,
+   "active_users": 487501
+  },
+  {
+   "day": "2019-11-18",
+   "views": 1909738,
+   "carts": 80682,
+   "purchases": 28537,
+   "revenue": 8251008.0,
+   "active_users": 319537
+  },
+  {
+   "day": "2019-11-19",
+   "views": 1630977,
+   "carts": 70253,
+   "purchases": 24967,
+   "revenue": 7291408.0,
+   "active_users": 290798
+  },
+  {
+   "day": "2019-11-20",
+   "views": 1602680,
+   "carts": 69809,
+   "purchases": 24947,
+   "revenue": 7089210.0,
+   "active_users": 291900
+  },
+  {
+   "day": "2019-11-21",
+   "views": 1576425,
+   "carts": 72386,
+   "purchases": 25266,
+   "revenue": 6970110.0,
+   "active_users": 287079
+  },
+  {
+   "day": "2019-11-22",
+   "views": 1473785,
+   "carts": 67894,
+   "purchases": 24187,
+   "revenue": 6990846.0,
+   "active_users": 249401
+  },
+  {
+   "day": "2019-11-23",
+   "views": 1474613,
+   "carts": 62660,
+   "purchases": 22242,
+   "revenue": 6339090.0,
+   "active_users": 249362
+  },
+  {
+   "day": "2019-11-24",
+   "views": 1500431,
+   "carts": 65837,
+   "purchases": 23163,
+   "revenue": 6470751.0,
+   "active_users": 240526
+  },
+  {
+   "day": "2019-11-25",
+   "views": 1497270,
+   "carts": 68940,
+   "purchases": 24827,
+   "revenue": 7053767.0,
+   "active_users": 257613
+  },
+  {
+   "day": "2019-11-26",
+   "views": 1558978,
+   "carts": 69638,
+   "purchases": 24226,
+   "revenue": 6893393.0,
+   "active_users": 252527
+  },
+  {
+   "day": "2019-11-27",
+   "views": 1550584,
+   "carts": 69190,
+   "purchases": 24443,
+   "revenue": 7161341.0,
+   "active_users": 256546
+  },
+  {
+   "day": "2019-11-28",
+   "views": 1562502,
+   "carts": 69390,
+   "purchases": 24305,
+   "revenue": 7163832.0,
+   "active_users": 253979
+  },
+  {
+   "day": "2019-11-29",
+   "views": 1729884,
+   "carts": 88833,
+   "purchases": 32107,
+   "revenue": 9635318.0,
+   "active_users": 286699
+  },
+  {
+   "day": "2019-11-30",
+   "views": 1644901,
+   "carts": 79528,
+   "purchases": 28178,
+   "revenue": 8104972.0,
+   "active_users": 255497
+  }
+ ],
+ "recommendations": [
+  {
+   "id": "R1",
+   "title": "Recover abandoned carts (reminder e-mail / push within 24h)",
+   "finding": "57.2% of sessions that add to cart end without a purchase; 8.1% of those items are bought later anyway, leaving 379,684,871 in cart value that never converts.",
+   "assumption": "a reminder recovers 10% of the carts that are otherwise lost",
+   "impact_conversion_pct": 0.08290911,
+   "impact_revenue_pct": 0.07516632
+  },
+  {
+   "id": "R2",
+   "title": "Fix product pages in under-converting categories (apparel, furniture, construction)",
+   "finding": "4 of 8 large categories convert below the category median (1.53% of viewed products purchased); conversion differences are significant (chi-square p=0.0e+00).",
+   "assumption": "better content/pricing closes half the gap to the category median",
+   "impact_purchases_pct": 0.01937272,
+   "extra_purchases": 24280.74,
+   "impact_revenue_pct": 0.006948024
+  },
+  {
+   "id": "R3",
+   "title": "Reduce risk on high-ticket items (instalments, reviews, delivery promises)",
+   "finding": "products priced 500+ carry 54.9% of revenue but convert at 2.19% vs 1.88% for items under 100.",
+   "assumption": "a 5% relative lift in view\u2192purchase for 500+ products (sensitivity, not a forecast)",
+   "impact_revenue_pct": 0.02746748
+  },
+  {
+   "id": "R4",
+   "title": "Win the second order (post-purchase journey for one-time buyers)",
+   "finding": "only 33.4% of buyers ordered more than once in the window; week-1 repurchase in buyer cohorts is 12.8%.",
+   "assumption": "+1 percentage point of one-time buyers place one more order at the average order value",
+   "impact_revenue_pct": 0.003599956
+  },
+  {
+   "id": "R5",
+   "title": "Protect the revenue head (stock alerts and price monitoring on top SKUs)",
+   "finding": "the top 1% of products (681 SKUs) earn 80.1% of revenue (Gini 0.96); peak purchase hours 07, 08, 09, 10 UTC hold 28.9% of purchases.",
+   "assumption": "a stock-out on a top-1% SKU during one peak day loses that day's revenue for that SKU",
+   "impact_revenue_pct": null
+  }
+ ],
+ "ab_test": {
+  "n": [
+   44700,
+   45489
+  ],
+  "srm": {
+   "chi2": 6.902405,
+   "p": 0.008607988,
+   "share_B": 0.5043741,
+   "status": "WATCH"
+  },
+  "frequentist": {
+   "retention_1": {
+    "p_A": 0.4481879,
+    "p_B": 0.4422827,
+    "diff": -0.00590517,
+    "ci_low": -0.01239244,
+    "ci_high": 0.0005820999,
+    "rel_lift": -0.01317566,
+    "rel_ci_low": -0.02744986,
+    "rel_ci_high": 0.001308048,
+    "z": -1.784086,
+    "p_value": 0.07440966
+   },
+   "retention_7": {
+    "p_A": 0.1902013,
+    "p_B": 0.182,
+    "diff": -0.008201298,
+    "ci_low": -0.01328155,
+    "ci_high": -0.003121044,
+    "rel_lift": -0.04311903,
+    "rel_ci_low": -0.06889115,
+    "rel_ci_high": -0.01663357,
+    "z": -3.164359,
+    "p_value": 0.00155425
+   },
+   "gamerounds": {
+    "mean_A": 51.03091,
+    "mean_B": 50.93526,
+    "diff": -0.09564445,
+    "ci_low": -1.37351,
+    "ci_high": 1.182221,
+    "median_A": 17.0,
+    "median_B": 16.0,
+    "p_value": 0.8833711,
+    "mann_whitney_p": 0.05020881,
+    "note": "means winsorised at the 99.9th percentile (1074 rounds)"
+   }
+  },
+  "bayesian": {
+   "retention_1": {
+    "prob_B_better": 0.03722,
+    "expected_loss_choose_B": 0.005960904,
+    "expected_loss_choose_A": 4.952376e-05,
+    "diff_cri_low": -0.01240118,
+    "diff_cri_high": 0.0005763067,
+    "rel_lift_cri_low": -0.02747127,
+    "rel_lift_cri_high": 0.001295114
+   },
+   "retention_7": {
+    "prob_B_better": 0.00082,
+    "expected_loss_choose_B": 0.008201822,
+    "expected_loss_choose_A": 5.802705e-07,
+    "diff_cri_low": -0.01327703,
+    "diff_cri_high": -0.003128673,
+    "rel_lift_cri_low": -0.06885287,
+    "rel_lift_cri_high": -0.01666438
+   },
+   "prior": "Beta(1,1)",
+   "threshold_of_caring": 0.001,
+   "draws": 400000
+  },
+  "bootstrap": {
+   "retention_1": {
+    "ci_low": -0.01237976,
+    "ci_high": 0.0005590536,
+    "share_below_zero": 0.9619
+   },
+   "retention_7": {
+    "ci_low": -0.01318732,
+    "ci_high": -0.003130622,
+    "share_below_zero": 0.9987
+   },
+   "gamerounds": {
+    "ci_low": -1.368449,
+    "ci_high": 1.160088
+   },
+   "n_boot": 10000
+  },
+  "guardrail": {
+   "metric": "retention_1",
+   "margin": -0.01,
+   "ci_low": -0.01239244,
+   "non_inferior": false
+  },
+  "power": [
+   {
+    "metric": "retention_1",
+    "baseline": 0.4481879,
+    "n_per_arm": 44700,
+    "mde_abs": 0.00931946,
+    "mde_rel": 0.02079364,
+    "n_needed_for_1pct_rel_lift": 193449,
+    "n_needed_for_2pct_rel_lift": 48404,
+    "n_needed_for_5pct_rel_lift": 7763
+   },
+   {
+    "metric": "retention_7",
+    "baseline": 0.1902013,
+    "n_per_arm": 44700,
+    "mde_abs": 0.007354623,
+    "mde_rel": 0.03866756,
+    "n_needed_for_1pct_rel_lift": 670898,
+    "n_needed_for_2pct_rel_lift": 168360,
+    "n_needed_for_5pct_rel_lift": 27241
+   }
+  ],
+  "decision": "DON'T SHIP gate_40. 7-day retention falls by 0.82 pp (95% CI -1.33 to -0.31 pp, Holm p=0.0047); P(gate_40 better) = 0.001. Keep the gate at level 30. Caveat: the arms are slightly unbalanced (SRM p=0.0086); below the strict alert threshold, but worth checking the assignment logs before acting.",
+  "segments": {
+   "reached30_share_A": 0.3726174,
+   "reached30_share_B": 0.3652092,
+   "reached30_balance_p": 0.0215327,
+   "table": [
+    {
+     "segment": "all players",
+     "metric": "retention_1",
+     "n_A": 44700,
+     "n_B": 45489,
+     "p_A": 0.4481879,
+     "p_B": 0.4422827,
+     "diff": -0.00590517,
+     "ci_low": -0.01239244,
+     "ci_high": 0.0005820999,
+     "rel_lift": -0.01317566,
+     "rel_ci_low": -0.02744986,
+     "rel_ci_high": 0.001308048,
+     "z": -1.784086,
+     "p_value": 0.07440966
+    },
+    {
+     "segment": "all players",
+     "metric": "retention_7",
+     "n_A": 44700,
+     "n_B": 45489,
+     "p_A": 0.1902013,
+     "p_B": 0.182,
+     "diff": -0.008201298,
+     "ci_low": -0.01328155,
+     "ci_high": -0.003121044,
+     "rel_lift": -0.04311903,
+     "rel_ci_low": -0.06889115,
+     "rel_ci_high": -0.01663357,
+     "z": -3.164359,
+     "p_value": 0.00155425
+    },
+    {
+     "segment": "<30 rounds (placebo)",
+     "metric": "retention_1",
+     "n_A": 28044,
+     "n_B": 28876,
+     "p_A": 0.2386607,
+     "p_B": 0.2354204,
+     "diff": -0.003240258,
+     "ci_low": -0.01022847,
+     "ci_high": 0.003747951,
+     "rel_lift": -0.01357684,
+     "rel_ci_low": -0.04223141,
+     "rel_ci_high": 0.01593502,
+     "z": -0.9088423,
+     "p_value": 0.3634334
+    },
+    {
+     "segment": "<30 rounds (placebo)",
+     "metric": "retention_7",
+     "n_A": 28044,
+     "n_B": 28876,
+     "p_A": 0.04257595,
+     "p_B": 0.039306,
+     "diff": -0.003269954,
+     "ci_low": -0.006526823,
+     "ci_high": -1.308466e-05,
+     "rel_lift": -0.07680284,
+     "rel_ci_low": -0.1474175,
+     "rel_ci_high": -0.0003395738,
+     "z": -1.968871,
+     "p_value": 0.04896788
+    },
+    {
+     "segment": "30+ rounds (exposed)",
+     "metric": "retention_1",
+     "n_A": 16656,
+     "n_B": 16613,
+     "p_A": 0.8009726,
+     "p_B": 0.8018419,
+     "diff": 0.0008693085,
+     "ci_low": -0.00770435,
+     "ci_high": 0.009442967,
+     "rel_lift": 0.001085316,
+     "rel_ci_low": -0.00956747,
+     "rel_ci_high": 0.01185268,
+     "z": 0.198726,
+     "p_value": 0.8424771
+    },
+    {
+     "segment": "30+ rounds (exposed)",
+     "metric": "retention_7",
+     "n_A": 16656,
+     "n_B": 16613,
+     "p_A": 0.4387608,
+     "p_B": 0.4300247,
+     "diff": -0.008736127,
+     "ci_low": -0.01938834,
+     "ci_high": 0.001916085,
+     "rel_lift": -0.01991091,
+     "rel_ci_low": -0.04365576,
+     "rel_ci_high": 0.004423491,
+     "z": -1.607345,
+     "p_value": 0.1079787
+    }
+   ]
+  }
+ },
+ "peeking": {
+  "baseline": 0.1902013,
+  "n_max_per_arm": 20000,
+  "n_sims": 10000,
+  "fpr_by_looks": [
+   {
+    "looks": 1,
+    "fpr_naive": 0.0476,
+    "fpr_pocock": 0.0477,
+    "fpr_obrien_fleming": 0.0477,
+    "pocock_z": 1.95907,
+    "obf_final_z": 1.95907
+   },
+   {
+    "looks": 2,
+    "fpr_naive": 0.0832,
+    "fpr_pocock": 0.051,
+    "fpr_obrien_fleming": 0.0509,
+    "pocock_z": 2.178118,
+    "obf_final_z": 1.978287
+   },
+   {
+    "looks": 3,
+    "fpr_naive": 0.1049,
+    "fpr_pocock": 0.0473,
+    "fpr_obrien_fleming": 0.0479,
+    "pocock_z": 2.296307,
+    "obf_final_z": 2.007482
+   },
+   {
+    "looks": 5,
+    "fpr_naive": 0.139,
+    "fpr_pocock": 0.0492,
+    "fpr_obrien_fleming": 0.0498,
+    "pocock_z": 2.417528,
+    "obf_final_z": 2.038656
+   },
+   {
+    "looks": 10,
+    "fpr_naive": 0.1919,
+    "fpr_pocock": 0.0505,
+    "fpr_obrien_fleming": 0.0479,
+    "pocock_z": 2.553263,
+    "obf_final_z": 2.094558
+   },
+   {
+    "looks": 20,
+    "fpr_naive": 0.2395,
+    "fpr_pocock": 0.0463,
+    "fpr_obrien_fleming": 0.0487,
+    "pocock_z": 2.668817,
+    "obf_final_z": 2.129039
+   },
+   {
+    "looks": 50,
+    "fpr_naive": 0.3235,
+    "fpr_pocock": 0.0462,
+    "fpr_obrien_fleming": 0.0488,
+    "pocock_z": 2.791092,
+    "obf_final_z": 2.158083
+   },
+   {
+    "looks": 100,
+    "fpr_naive": 0.3783,
+    "fpr_pocock": 0.0531,
+    "fpr_obrien_fleming": 0.0523,
+    "pocock_z": 2.873682,
+    "obf_final_z": 2.178373
+   }
+  ],
+  "power_10_looks_plus1pp": {
+   "fixed_horizon": {
+    "power": 0.7158,
+    "avg_n_per_arm_at_stop": 20000.0
+   },
+   "naive_peeking": {
+    "power": 0.8039,
+    "avg_n_per_arm_at_stop": 11094.4
+   },
+   "pocock": {
+    "power": 0.5807,
+    "avg_n_per_arm_at_stop": 14843.4
+   },
+   "obrien_fleming": {
+    "power": 0.7005,
+    "avg_n_per_arm_at_stop": 16199.2
+   }
+  }
+ },
+ "cuped": {
+  "simulation": [
+   {
+    "rho": 0.0,
+    "mean_naive": 0.04978708,
+    "mean_cuped": 0.04977744,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.9992598,
+    "var_ratio_theory": 1.0
+   },
+   {
+    "rho": 0.2,
+    "mean_naive": 0.0501131,
+    "mean_cuped": 0.04992644,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.9563258,
+    "var_ratio_theory": 0.96
+   },
+   {
+    "rho": 0.4,
+    "mean_naive": 0.0506606,
+    "mean_cuped": 0.05088862,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.8583024,
+    "var_ratio_theory": 0.84
+   },
+   {
+    "rho": 0.6,
+    "mean_naive": 0.04993798,
+    "mean_cuped": 0.04954776,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.6484768,
+    "var_ratio_theory": 0.64
+   },
+   {
+    "rho": 0.8,
+    "mean_naive": 0.05087157,
+    "mean_cuped": 0.0502653,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.3567886,
+    "var_ratio_theory": 0.36
+   },
+   {
+    "rho": 0.9,
+    "mean_naive": 0.04891413,
+    "mean_cuped": 0.04976561,
+    "true_effect": 0.05,
+    "var_ratio_observed": 0.1916794,
+    "var_ratio_theory": 0.19
+   }
+  ],
+  "real_data_aa": {
+   "users": 3696117,
+   "share_with_pre_activity": 0.3792429,
+   "single_covariate_pre_revenue": {
+    "theta": 0.4644158,
+    "rho": 0.345387,
+    "var_reduction_theory": 0.1192922,
+    "var_reduction_aa": 0.1425434,
+    "sd_naive": 0.3861705,
+    "sd_cuped": 0.3575899,
+    "mean_naive": -0.01483599,
+    "mean_cuped": -0.02248633,
+    "sample_size_saving": 0.1192922
+   },
+   "multi_covariate_pre_behaviour": {
+    "theta": 1.0,
+    "rho": 0.3491877,
+    "var_reduction_theory": 0.121932,
+    "var_reduction_aa": 0.132402,
+    "sd_naive": 0.3978118,
+    "sd_cuped": 0.3705416,
+    "mean_naive": 0.008328429,
+    "mean_cuped": 0.01185601,
+    "sample_size_saving": 0.121932
+   }
+  },
+  "n_aa_splits": 500,
+  "winsorised_at": "p99.9",
+  "pre_period": "< 2019-11-01",
+  "post_period": ">= 2019-11-01"
+ }
+}
